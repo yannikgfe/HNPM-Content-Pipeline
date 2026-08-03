@@ -1,0 +1,110 @@
+[
+  {
+    "page_name": "OEM Engineering Customizing",
+    "sections": [
+      {
+        "section_name": "Hero",
+        "section_type": "Hero Banner",
+        "generation_guidance": "Short, process-oriented B2B hero copy for an OEM customizing page. Lead with the partnership/engineering promise, not the pump product. Use a concise eyebrow, a solution-focused main heading, and one subheadline that names the target group (OEM device series and OEM-adjacent systems) and the core outcome: adapting precise micro annular gear pump technology to a specific application up to series readiness. Avoid marketing words like 'innovativ' or 'revolutionaer'; prefer 'ermoeglicht/unterstuetzt/gewaehrleistet'.",
+        "structure": {
+          "eyebrow": "short category label for OEM engineering / customizing",
+          "heading": "process- and partnership-oriented customizing heading",
+          "subheadline": "brief line naming the target audience and the value of a tailored fluidic integration"
+        }
+      },
+      {
+        "section_name": "Customizing Value Proposition",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 60-90 words. One concise paragraph directly below the hero stating the central engineering benefit: HNPM integrates precise micro pump technology into repeatable customer applications rather than selling a standard product. Factual, confident, solution-oriented tone. No feature list here, no bullet points.",
+        "structure": {
+          "heading": "section heading for the core customizing value proposition",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "What Can Be Customized",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 110-150 words. Start with one short explanatory paragraph, then a compact list of the concrete dimensions that can be adapted (e.g. hydraulic parameters, wetted materials, media compatibility, mechanical and fluidic interfaces, drive and control, installation space and dimensions), and close with one short paragraph linking these options to a reliable, series-capable result. Each capability should be tied to its process benefit, not stated as a bare feature.",
+        "structure": {
+          "heading": "question-style heading about what can be customized",
+          "body": [
+            {
+              "type": "paragraph"
+            },
+            {
+              "type": "list"
+            },
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Customizing Fields",
+        "section_type": "Cards",
+        "generation_guidance": "4 compact cards. Add a short section heading and 1 introductory sentence. Each card names one customizing field (for example hydraulic adaptation, material and media compatibility, mechanical integration, smart / sensor-equipped assemblies) with a title of max. 4 words and 1 short sentence of technical, outcome-focused text. No buttons, images, or links.",
+        "structure": {
+          "heading": "section heading introducing the customizing fields",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Customizing Process",
+        "section_type": "Text Section",
+        "generation_guidance": "Short overview of how a customizing project runs, which OEM buyers explicitly look for. Use one question-style heading and a checklist that makes the collaboration sequence visible: feasibility, design-in, prototyping, series release, lifecycle support. Each checklist item names one step in concise technical language and states what happens in it. This is the section that lowers the perceived hurdle of collaboration.",
+        "structure": {
+          "heading": "question-style heading about how a customizing project proceeds",
+          "body": [
+            {
+              "type": "checklist"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Technical Parameters",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 90-130 words. Provide scannable technical substance for engineers. Start with one short paragraph, then a compact list of the adjustable technical parameters (e.g. volume flow range, pressure, media and viscosities, materials, temperature range, tolerances). Use concrete, verifiable wording where possible; keep specifications un-gated to build trust without friction.",
+        "structure": {
+          "heading": "question-style heading about the technical parameters that can be adapted",
+          "body": [
+            {
+              "type": "paragraph"
+            },
+            {
+              "type": "list"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Why HNPM For Customizing",
+        "section_type": "Cards",
+        "generation_guidance": "3 trust cards. Add a short section heading and 1 introductory sentence. Each card conveys a concrete credibility signal relevant to OEM decision-makers across roles (engineering, purchasing, management), for example manufacturing depth and in-house production, certified quality (e.g. ISO 9001), and proven series capability with lifecycle support. Title of max. 4 words plus 1 short factual sentence. Avoid unsubstantiated promises; no buttons or images.",
+        "structure": {
+          "heading": "section heading for why HNPM is the right customizing partner",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "FAQ",
+        "section_type": "FAQ",
+        "generation_guidance": "5-6 questions with the answer stated directly in the first sentence (answer-first, for AEO/GEO). Use fully question-formulated headings. Cover the most common OEM objections: minimum quantities, degree of individualization, regulatory and documentation evidence, lead times from feasibility to series, protection of customer know-how / IP, and series and reproducibility guarantees. Answers 2-3 concise sentences each, factual and verifiable.",
+        "structure": {}
+      }
+    ]
+  }
+]

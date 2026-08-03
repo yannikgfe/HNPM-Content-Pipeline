@@ -1,0 +1,17 @@
+[
+  {
+    "page_name": "Standorte",
+    "sections": [
+      {
+        "section_name": "Hero",
+        "section_type": "Hero Banner",
+        "generation_guidance": "Short Introduction where HNPM can be found.",
+        "structure": {
+          "eyebrow": "short brand or category label",
+          "heading": "hero heading",
+          "subheadline": "brief supporting line explaining the location and Sales Partners"
+        }
+      }
+    ]
+  }
+]

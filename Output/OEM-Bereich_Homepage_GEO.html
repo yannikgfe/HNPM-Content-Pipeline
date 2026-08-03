@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HNPM – OEM-Partner für präzise Mikropumpen | Diagnostik, Labor & Flow Chemistry</title>
+<meta name="description" content="HNPM integriert präzise Mikropumpen in OEM-Geräte und Anlagen – von der Machbarkeit bis zur Serie. Dosierung ab 0,25 µl, pulsations- und scherarm, ISO 9001.">
+<style>
+  :root{
+    --navy:#0f2a5c;
+    --navy-2:#13357a;
+    --navy-deep:#0b2350;
+    --accent:#4f8fd1;
+    --accent-2:#3a78bd;
+    --text:#0f2a5c;
+    --muted:#5a6b88;
+    --bg:#ffffff;
+    --bg-soft:#f4f6fa;
+    --bg-band:#eef2f8;
+    --border:#dbe2ec;
+    --hero-grad-start:#11357a;
+    --hero-grad-end:#0c245a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  /* ===== Header ===== */
+  header.site{background:#fff;border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .logo{display:flex;flex-direction:column;line-height:1}
+  .logo .mark{font-weight:800;font-size:22px;letter-spacing:1px;color:var(--navy)}
+  .logo .tag{font-size:9px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px}
+  nav.menu{display:flex;gap:26px;font-size:13.5px;color:#22427a;margin-right:28px}
+  nav.menu a{position:relative;padding:8px 0;color:#22427a}
+  nav.menu a.active{color:var(--navy);font-weight:600}
+  nav.menu a.active::after{content:"";position:absolute;left:0;right:0;bottom:-15px;height:3px;background:var(--navy)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;border-radius:4px;font-weight:600;font-size:13.5px;padding:11px 18px;cursor:pointer;transition:all .15s}
+  .btn-primary{background:var(--navy);color:#fff}
+  .btn-primary:hover{background:var(--navy-2)}
+  .btn-accent{background:var(--accent);color:#fff}
+  .btn-accent:hover{background:var(--accent-2)}
+  .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+  .btn-outline:hover{background:rgba(255,255,255,.08)}
+  .btn-ghost{background:transparent;color:var(--navy);border-color:var(--navy)}
+  .btn-ghost:hover{background:var(--navy);color:#fff}
+
+  /* ===== Hero ===== */
+  .hero{background:linear-gradient(135deg,var(--hero-grad-start),var(--hero-grad-end));color:#fff;padding:60px 0 70px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(1200px 400px at 80% -10%, rgba(80,140,210,.25), transparent 60%),
+    radial-gradient(800px 300px at 10% 110%, rgba(80,140,210,.18), transparent 60%);
+    pointer-events:none}
+  .hero .grid{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:center}
+  .hero h1{font-size:34px;line-height:1.2;margin:0 0 18px;font-weight:700}
+  .hero p.lead{color:#cfd9ec;font-size:15px;line-height:1.65;margin:0 0 28px;max-width:540px}
+  .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-visuals{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .visual{background:#1a3f86;border-radius:6px;aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:14px;color:#cfd9ec;font-size:12px;text-align:center;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.08)}
+  .visual .ph{flex:1;width:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#2a5aa6,#16336b);border-radius:4px;margin-bottom:10px;position:relative}
+  .visual .ph svg{width:60%;height:60%;opacity:.85}
+  .visual .label{font-size:11.5px;color:#bccbe6;letter-spacing:.3px}
+
+  /* ===== TL;DR ===== */
+  .tldr{background:#fff;border-bottom:1px solid var(--border);padding:0 0 48px}
+  .tldr-box{border:1px solid var(--border);border-left:4px solid var(--accent);background:var(--bg-soft);border-radius:6px;padding:24px 28px;margin:-34px auto 0;position:relative;box-shadow:0 8px 28px rgba(15,42,92,.07)}
+  .tldr-box h2{margin:0 0 14px;font-size:15px;letter-spacing:.5px;text-transform:uppercase;color:var(--navy)}
+  .tldr-box ul{margin:0;padding-left:20px}
+  .tldr-box li{margin:0 0 9px;color:#2b3f63;font-size:14px;line-height:1.55}
+  .tldr-box li:last-child{margin-bottom:0}
+  .tldr-box strong{color:var(--navy)}
+
+  /* ===== Feature band ===== */
+  .features{background:var(--bg-soft);padding:36px 0;border-bottom:1px solid var(--border)}
+  .features .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+  .feat{display:flex;gap:14px;align-items:flex-start}
+  .feat .icon{flex:0 0 44px;height:44px;color:var(--navy)}
+  .feat h4{margin:0 0 6px;color:var(--navy);font-size:14.5px;font-weight:700;line-height:1.25}
+  .feat p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.5}
+
+  /* ===== Section base ===== */
+  section{padding:64px 0}
+  .section-head{text-align:center;margin-bottom:38px}
+  .section-head h2{margin:0 0 12px;font-size:26px;color:var(--navy);font-weight:700}
+  .section-head p{margin:0 auto;max-width:780px;color:var(--muted);font-size:14px;line-height:1.6}
+
+  /* ===== Prose ===== */
+  .prose{max-width:780px;margin:0 auto}
+  .prose h2{font-size:25px;color:var(--navy);font-weight:700;margin:0 0 16px;line-height:1.25}
+  .prose h3{font-size:18px;color:var(--navy);font-weight:700;margin:26px 0 8px}
+  .prose p{color:#33476b;font-size:14.5px;line-height:1.7;margin:0 0 16px}
+  .prose p .lead-answer{color:var(--navy);font-weight:600}
+  .prose a.src{color:var(--accent-2);font-weight:600}
+  .prose a.src:hover{text-decoration:underline}
+
+  /* ===== Reasons (why HNPM) ===== */
+  .reasons{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:980px;margin:0 auto}
+  .reason{background:#fff;border:1px solid var(--border);border-radius:6px;padding:22px 24px}
+  .reason h3{margin:0 0 8px;color:var(--navy);font-size:16px;font-weight:700}
+  .reason p{margin:0;color:#33476b;font-size:13.5px;line-height:1.65}
+  .reason .stat{display:block;margin-top:10px;color:var(--accent-2);font-weight:700;font-size:13px}
+
+  /* ===== Two paths ===== */
+  .paths{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .path-card{background:#fff;border:1px solid var(--border);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+  .path-card .img{aspect-ratio:16/9;background:linear-gradient(135deg,#dde6f1,#b9c8de);display:flex;align-items:center;justify-content:center;color:var(--navy);position:relative}
+  .path-card .img svg{width:55%;height:55%;opacity:.7}
+  .path-card .body{padding:22px 24px 26px}
+  .path-card h3{margin:0 0 10px;font-size:17px;color:var(--navy);font-weight:700;line-height:1.3}
+  .path-card p{margin:0 0 16px;color:var(--muted);font-size:13px;line-height:1.6}
+  .path-card .more{color:var(--navy);font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+  .path-card .more::after{content:"→"}
+
+  /* ===== Comparison table ===== */
+  .geo-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border:1px solid var(--border);border-radius:6px;overflow:hidden}
+  .geo-table caption{caption-side:bottom;text-align:left;color:var(--muted);font-size:11.5px;padding:10px 2px 0;line-height:1.5}
+  .geo-table th,.geo-table td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.45}
+  .geo-table thead th{background:var(--navy);color:#fff;font-weight:700;font-size:12.5px}
+  .geo-table tbody th{color:var(--navy);font-weight:700;background:var(--bg-soft);white-space:nowrap}
+  .geo-table tbody tr:last-child td,.geo-table tbody tr:last-child th{border-bottom:none}
+  .geo-table .hl{color:var(--accent-2);font-weight:700}
+  .table-fazit{max-width:980px;margin:18px auto 0;color:#33476b;font-size:13.5px;line-height:1.65}
+  .table-wrap{max-width:980px;margin:0 auto;overflow-x:auto}
+
+  /* ===== Process steps ===== */
+  .process{background:var(--bg-band)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:flex-start;position:relative}
+  .step{background:#fff;border:1px solid var(--border);border-radius:6px;padding:20px 18px;position:relative}
+  .step .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .step .si{width:34px;height:34px;color:var(--navy)}
+  .step .num{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .step h4{margin:0 0 6px;color:var(--navy);font-size:14px;font-weight:700}
+  .step p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+  .process .cta-row{text-align:center;margin-top:26px}
+  .process .cta-row a{color:var(--navy);font-weight:600;font-size:13.5px;display:inline-flex;align-items:center;gap:6px}
+  .process .cta-row a::after{content:"→"}
+
+  /* ===== Quote ===== */
+  .quote{max-width:820px;margin:34px auto 0;background:#fff;border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:6px;padding:24px 28px}
+  .quote p{margin:0 0 12px;color:var(--navy);font-size:16px;line-height:1.55;font-style:italic}
+  .quote footer{color:var(--muted);font-size:13px;font-style:normal}
+  .quote footer .ph{color:#9aa8c4}
+
+  /* ===== Pumps platform ===== */
+  .platform{display:grid;grid-template-columns:1.05fr 2fr;gap:40px;align-items:center}
+  .platform .text h2{margin:0 0 14px;color:var(--navy);font-size:23px;line-height:1.25}
+  .platform .text p{margin:0 0 22px;color:var(--muted);font-size:13.5px;line-height:1.6}
+  .pumps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .pump{text-align:center}
+  .pump .img{height:80px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;color:var(--navy)}
+  .pump .img svg{height:100%;width:auto}
+  .pump .name{font-weight:700;font-size:15px;color:var(--navy)}
+  .pump .sub{font-size:12px;color:var(--muted);margin-top:2px}
+
+  /* ===== Quick check ===== */
+  .quickcheck{background:var(--bg-band);padding:42px 0}
+  .qc-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:36px;align-items:center}
+  .qc-grid h3{margin:0 0 10px;font-size:18px;color:var(--navy)}
+  .qc-grid p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+  .qc-form{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end}
+  .qc-form select{width:100%;padding:10px 12px;border:1px solid var(--border);background:#fff;border-radius:4px;font-size:13px;color:var(--text);appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' stroke='%230f2a5c' fill='none' stroke-width='1.5'/></svg>");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+  .qc-form .btn{width:100%;justify-content:center}
+
+  /* ===== FAQ ===== */
+  .faq{background:var(--bg-soft)}
+  .faq-list{max-width:820px;margin:0 auto}
+  .faq details{background:#fff;border:1px solid var(--border);border-radius:6px;margin-bottom:12px;overflow:hidden}
+  .faq summary{cursor:pointer;list-style:none;padding:16px 20px;font-weight:700;color:var(--navy);font-size:14.5px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--accent);font-size:20px;font-weight:700;line-height:1}
+  .faq details[open] summary::after{content:"–"}
+  .faq details[open] summary{border-bottom:1px solid var(--border)}
+  .faq .answer{padding:14px 20px 18px;color:#33476b;font-size:14px;line-height:1.65}
+  .faq .answer a{color:var(--accent-2);font-weight:600}
+  .faq .answer a:hover{text-decoration:underline}
+
+  /* ===== Resources ===== */
+  .resources{padding:56px 0}
+  .res-grid{display:grid;grid-template-columns:1.05fr 1fr 1fr 1fr;gap:30px;align-items:flex-start}
+  .res-title h2{margin:0;color:var(--navy);font-size:22px;line-height:1.25}
+  .res-card{display:flex;flex-direction:column;gap:10px}
+  .res-card .ic{width:46px;height:46px;color:var(--navy)}
+  .res-card h4{margin:0;font-size:14px;color:var(--navy);font-weight:700;line-height:1.3}
+  .res-card .more{color:var(--navy);font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+  .res-card .more::after{content:"→"}
+
+  /* ===== Footer ===== */
+  footer.site-footer{background:var(--navy-deep);color:#cfd9ec;padding:46px 0 20px;font-size:12.5px}
+  footer.site-footer .grid{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr 1fr;gap:30px}
+  footer.site-footer h5{color:#fff;font-size:13px;margin:0 0 14px;font-weight:700}
+  footer.site-footer p, footer.site-footer a, footer.site-footer li{color:#b9c5db;line-height:1.7}
+  footer.site-footer ul{list-style:none;padding:0;margin:0}
+  footer.site-footer .contact .line{margin:0}
+  footer.site-footer .contact .row{display:flex;gap:14px;margin-top:6px;font-size:12px}
+  footer.site-footer .copy{margin-top:14px;color:#8a9bbd;font-size:11.5px}
+  footer.site-footer .social{display:flex;gap:10px;margin-bottom:14px}
+  footer.site-footer .social a{width:30px;height:30px;display:flex;align-items:center;justify-content:center;background:#1c3a7a;border-radius:3px;color:#fff}
+  footer.site-footer .cert{font-size:11.5px;color:#a9b7d2}
+  footer.site-footer .cert b{display:block;color:#fff;font-weight:700;font-size:12px;margin-top:4px}
+  footer.site-footer .legal{border-top:1px solid #1c3a7a;margin-top:28px;padding-top:14px;display:flex;justify-content:flex-end;gap:22px;font-size:11.5px;color:#a9b7d2}
+  footer.site-footer .legal a:hover{color:#fff}
+
+  /* ===== Content Pipeline streaming ===== */
+  .sc-empty{display:none !important}
+  body.has-pipeline{padding-bottom:104px}
+  .pipeline-btn{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:60;background:var(--accent);color:#fff;border:none;border-radius:32px;padding:15px 30px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 12px 34px rgba(15,42,92,.30);display:inline-flex;align-items:center;gap:11px;transition:opacity .5s ease, transform .5s ease, background .2s}
+  .pipeline-btn:hover{background:var(--accent-2)}
+  .pipeline-btn.busy{background:var(--navy-2);cursor:default}
+  .pipeline-btn.done{background:#1f9d57;cursor:default}
+  .pipeline-btn.hide{opacity:0;transform:translateX(-50%) translateY(24px);pointer-events:none}
+  .pipeline-spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;display:inline-block;animation:pipeline-spin .7s linear infinite}
+  @keyframes pipeline-spin{to{transform:rotate(360deg)}}
+
+  /* ===== Responsive ===== */
+  @media (max-width: 980px){
+    .hero .grid, .paths, .platform, .qc-grid, .res-grid, footer.site-footer .grid, .reasons{grid-template-columns:1fr}
+    .features .grid, .steps, .pumps{grid-template-columns:repeat(2,1fr)}
+    nav.menu{display:none}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "HNP Mikrosysteme GmbH",
+  "slogan": "Precision in Liquid Handling",
+  "url": "https://www.hnp-mikrosysteme.de/",
+  "email": "info@hnp-mikrosysteme.de",
+  "telephone": "+49 385 52190-300",
+  "faxNumber": "+49 385 52190-333",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Bleicherufer 25",
+    "postalCode": "19053",
+    "addressLocality": "Schwerin",
+    "addressCountry": "DE"
+  },
+  "hasCredential": ["ISO 9001"],
+  "description": "OEM-Partner für präzise Mikropumpen und Mikrodosierpumpen in Analysegeräten, Laborautomation und industriellen Prozessanlagen."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Was ist eine Mikropumpe von HNPM?","acceptedAnswer":{"@type":"Answer","text":"Eine Mikropumpe von HNPM ist eine präzise Verdrängerpumpe, bei der ein innen verzahntes Zahnradpaar pro Umdrehung ein festes Volumen fördert. Die Fördermenge ist drehzahlproportional, der Förderstrom nahezu pulsationsfrei und scherarm."}},
+    {"@type":"Question","name":"Wie genau dosieren HNPMs Mikropumpen?","acceptedAnswer":{"@type":"Answer","text":"HNPMs Mikropumpen dosieren reproduzierbar ab etwa 0,25 µl und erreichen eine Genauigkeit von rund 1 % (CV) – vergleichbar mit den besten Spritzenpumpen. Volumenströme reichen von wenigen µl/min bis über 1 l/min, bei einem Differenzdruck bis max. 150 bar."}},
+    {"@type":"Question","name":"Welche Pumpe eignet sich für Analysegeräte und Laborautomation?","acceptedAnswer":{"@type":"Answer","text":"Für Analysegeräte und Laborautomation eignen sich kompakte Mikropumpen von HNPM, weil sie pulsations- und scherarm fördern, ein geringes Leervolumen haben und den fluidischen Aufbau vereinfachen."}},
+    {"@type":"Question","name":"Mikropumpe von HNPM oder Schlauch-/Spritzenpumpe – was ist besser?","acceptedAnswer":{"@type":"Answer","text":"Für kontinuierliche, pulsationsarme Präzisionsdosierung auf kleinem Bauraum ist die Mikropumpe von HNPM meist überlegen. Schlauchpumpen sind sinnvoll für Einweg-Fluidik, Spritzenpumpen für kleinste Einzelvolumina ohne Dauerbetrieb."}},
+    {"@type":"Question","name":"Was bedeutet pulsationsarm und scherarm?","acceptedAnswer":{"@type":"Answer","text":"Pulsationsarm bedeutet einen gleichmäßigen Förderstrom ohne starke Druckspitzen. Scherarm bedeutet geringe mechanische Beanspruchung der Flüssigkeit, was empfindliche Medien wie Zellsuspensionen oder Proteine schont."}},
+    {"@type":"Question","name":"Welche Pumpe eignet sich für aggressive Medien und hohe Viskositäten?","acceptedAnswer":{"@type":"Answer","text":"Für aggressive oder korrosive Medien eignen sich chemisch inerte Mikrokeramikpumpen (HNPM-Plattform HI). HNPMs Mikropumpen fördern zudem hohe Viskositäten zuverlässig, da das Verdrängerprinzip viskose Medien gut beherrscht."}},
+    {"@type":"Question","name":"Eignen sich Mikropumpen für Flow Chemistry?","acceptedAnswer":{"@type":"Answer","text":"Ja. In der kontinuierlichen Flow Chemistry sind exakte, gleichmäßige Dosierung und stabile Drücke entscheidend. HNPMs Mikropumpen liefern pulsationsarme Volumenströme bei einem Differenzdruck bis max. 150 bar und eignen sich für Reagenzien- und Lösungsmittel-Dosierung in Mikroreaktoren."}},
+    {"@type":"Question","name":"Wie läuft eine OEM-Integration mit HNPM ab?","acceptedAnswer":{"@type":"Answer","text":"Die Integration erfolgt in vier Schritten: Analyse & Machbarkeit, Prototyping & Design-in, Validierung & Industrialisierung sowie Serie & Lifecycle."}}
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header class="site">
+  <div class="container nav">
+    <div class="logo">
+      <span class="mark">HNPM</span>
+      <span class="tag">Precision in Liquid Handling</span>
+    </div>
+    <nav class="menu">
+      <a href="#">Anwendungen &amp; Märkte</a>
+      <a href="#">Produkte &amp; Technologien</a>
+      <a href="#" class="active">OEM-Partnerschaft &amp; Engineering</a>
+      <a href="#">Ressourcen &amp; Service</a>
+      <a href="#">Unternehmen</a>
+      <a href="#">Kontakt</a>
+    </nav>
+    <a href="#quickcheck" class="btn btn-primary">OEM Quick Check</a>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="container grid">
+    <div>
+      <h1>Ihr OEM-Partner für präzise<br>Mikropumpen in Geräte- und<br>Anlagenanwendungen</h1>
+      <p class="lead">Von der Machbarkeitsprüfung bis zur Serie: Wir integrieren präzise
+        Mikropumpen in OEM-Geräte und industrielle Anlagen – zuverlässig,
+        dokumentiert und mit klarem Fokus auf Reproduzierbarkeit.</p>
+      <div class="cta">
+        <a href="#quickcheck" class="btn btn-accent">OEM-Projekt prüfen</a>
+        <a href="#prozess" class="btn btn-outline">Design-in-Prozess ansehen</a>
+      </div>
+    </div>
+    <div class="hero-visuals">
+      <div class="visual">
+        <div class="ph">
+          <svg viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#cfd9ec" stroke-width="1.5">
+            <rect x="10" y="20" width="80" height="35" rx="2"/>
+            <rect x="18" y="28" width="20" height="20" rx="1"/>
+            <rect x="44" y="28" width="20" height="20" rx="1"/>
+            <rect x="70" y="28" width="14" height="20" rx="1"/>
+            <line x1="10" y1="58" x2="90" y2="58"/>
+          </svg>
+        </div>
+        <div class="label">Beispiel einer<br>Geräteanwendung</div>
+      </div>
+      <div class="visual">
+        <div class="ph">
+          <svg viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#cfd9ec" stroke-width="1.5">
+            <circle cx="25" cy="35" r="14"/>
+            <circle cx="65" cy="32" r="10"/>
+            <path d="M39 35 H55"/>
+            <path d="M75 32 V20 H88"/>
+            <path d="M25 49 V60 H85 V42"/>
+            <rect x="80" y="42" width="10" height="6"/>
+          </svg>
+        </div>
+        <div class="label">Beispiel einer<br>Anlagenanwendung</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TL;DR ===== -->
+<section class="tldr" style="padding-top:0">
+  <div class="container">
+    <div class="tldr-box">
+      <h2>Das Wichtigste in Kürze</h2>
+      <ul>
+        <li>Als <strong>OEM-Partner für präzise Mikropumpen</strong> integrieren wir Pumpentechnik in Analysegeräte, Laborautomation und industrielle Prozessanlagen.</li>
+        <li>Die Pumpen dosieren <strong>reproduzierbar ab rund 0,25 µl</strong>, fördern nahezu pulsations- und scherarm und decken Volumenströme von wenigen µl/min bis über 1 l/min ab.</li>
+        <li>Vom ersten Konzept bis zur Serie führt ein <strong>Design-in-Prozess in vier Schritten</strong>: Analyse &amp; Machbarkeit, Prototyping &amp; Design-in, Validierung &amp; Industrialisierung, Serie &amp; Lifecycle.</li>
+        <li>Zertifiziert nach <strong>ISO 9001</strong> und mit dokumentierten, nachvollziehbaren Prozessen sichern wir reproduzierbare Serienqualität.</li>
+        <li>Fünf Pumpenplattformen (Niederdruck, Hochleistung, hermetisch inert, magnetisch hermetisch, modular) decken Anwendungen von der Diagnostik bis zur Flow Chemistry ab.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Feature band ===== -->
+<section class="features" style="padding:34px 0">
+  <div class="container">
+    <div class="grid">
+      <div class="feat">
+        <div class="icon">
+          <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="22" cy="22" r="14"/><circle cx="22" cy="22" r="7"/><circle cx="22" cy="22" r="1.5" fill="currentColor"/>
+            <line x1="22" y1="4" x2="22" y2="10"/><line x1="22" y1="34" x2="22" y2="40"/>
+            <line x1="4" y1="22" x2="10" y2="22"/><line x1="34" y1="22" x2="40" y2="22"/>
+          </svg>
+        </div>
+        <div>
+          <h4>Präzise<br>Mikropumpentechnologie</h4>
+          <p>Für anspruchsvolle Analyse-, Dosier- und Prozessanwendungen</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="icon">
+          <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="14" cy="16" r="5"/><circle cx="30" cy="16" r="5"/><circle cx="22" cy="13" r="4"/>
+            <path d="M6 32c0-5 4-9 8-9s8 4 8 9"/>
+            <path d="M22 32c0-5 4-9 8-9s8 4 8 9"/>
+          </svg>
+        </div>
+        <div>
+          <h4>Design-in-Erfahrung</h4>
+          <p>Von Machbarkeit bis Serienintegration</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="icon">
+          <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M22 5 L36 11 V22 C36 30 30 36 22 39 C14 36 8 30 8 22 V11 Z"/>
+            <path d="M15 22 L21 28 L31 17"/>
+          </svg>
+        </div>
+        <div>
+          <h4>Qualität &amp; Prüflogik</h4>
+          <p>Technische Validierung und dokumentierte Prozesse</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="icon">
+          <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M36 22 a14 14 0 1 0 -4 9.9"/>
+            <path d="M32 22 V31 H41"/>
+            <path d="M8 22 a14 14 0 0 1 4 -9.9"/>
+            <path d="M12 22 V13 H3"/>
+          </svg>
+        </div>
+        <div>
+          <h4>Lifecycle-Unterstützung</h4>
+          <p>Begleitung über Serie, Änderung und Folgegeneration hinweg</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Definition ===== -->
+<section>
+  <div class="container">
+    <article class="prose">
+      <h2>Was sind HNPMs Mikropumpen – und warum sind sie die Kernkomponente?</h2>
+      <p><span class="lead-answer">Eine Mikropumpe von HNPM ist eine präzise Verdrängerpumpe, in der ein innen verzahntes Zahnrad-Paar ein definiertes Flüssigkeitsvolumen pro Umdrehung fördert.</span> Dadurch ist die Fördermenge direkt proportional zur Drehzahl – das macht die Dosierung präzise, reproduzierbar und einfach regelbar.</p>
+      <p>Zwischen nierenförmiger Ein- und Auslassöffnung entsteht ein gleichmäßiger, nahezu pulsationsfreier Förderstrom. Diese Pumpen fördern scherarm, besitzen ein geringes Leervolumen und eine kompakte Bauform – ideal für die Integration in beengte Geräteplattformen.</p>
+      <p>Für OEM-Hersteller ist die Mikropumpe damit keine Nebenkomponente, sondern die funktionsbestimmende Einheit: Dosiergenauigkeit, Reproduzierbarkeit und Medienbeständigkeit der Pumpe entscheiden über die Leistungsfähigkeit des gesamten Geräts.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ===== Why HNPM ===== -->
+<section class="features" style="background:var(--bg-soft)">
+  <div class="container">
+    <div class="section-head">
+      <h2>Warum HNPM als OEM-Partner? Vier Gründe</h2>
+      <p>Präzise Mikropumpentechnologie trifft auf Design-in-Erfahrung über den gesamten Produktlebenszyklus. Die Pumpe wird nicht nur geliefert, sondern in eine serienfähige Anwendung integriert.</p>
+    </div>
+    <div class="reasons">
+      <div class="reason">
+        <h3>Präzise Mikropumpentechnologie</h3>
+        <p>Die Pumpen erreichen Dosiervolumina ab etwa 0,25 µl bei einer Reproduzierbarkeit von rund 1 % (CV) – ein Wert, der mit den besten Spritzenpumpen konkurriert.</p>
+        <span class="stat">ab 0,25 µl · ~1 % CV · Δp bis 150 bar</span>
+      </div>
+      <div class="reason">
+        <h3>Design-in-Erfahrung</h3>
+        <p>Von der ersten Machbarkeitsprüfung bis zur Serienintegration definieren wir Schnittstellen, Bauraum und Ansteuerung gemeinsam mit Ihrem Entwicklungsteam.</p>
+        <span class="stat">4 Phasen von Machbarkeit bis Serie</span>
+      </div>
+      <div class="reason">
+        <h3>Qualität &amp; Prüflogik</h3>
+        <p>Dokumentierte Prozesse, technische Validierung und eine nachvollziehbare Prüflogik nach ISO 9001 bilden die Basis für reproduzierbare und dokumentierte Serienprozesse.</p>
+        <span class="stat">ISO 9001 · dokumentierte Prüflogik</span>
+      </div>
+      <div class="reason">
+        <h3>Lifecycle-Unterstützung</h3>
+        <p>Wir begleiten Serienanlauf, Change Control und Folgegenerationen, damit eine einmal qualifizierte Mikropumpe über Jahre reproduzierbar verfügbar bleibt.</p>
+        <span class="stat">Serie · Change Control · Folgegeneration</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Two paths ===== -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <h2>Zwei Integrationspfade – ein technologischer Kern</h2>
+      <p>Wir unterstützen Kunden dort, wo präzise Mikropumpentechnologie in wiederholbare Anwendungen integriert werden soll –
+        in OEM-Geräten sowie in Anlagen- und Prozessanwendungen.</p>
+    </div>
+    <div class="paths">
+      <div class="path-card">
+        <div class="img">
+          <svg viewBox="0 0 200 110" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="20" y="20" width="160" height="75" rx="4"/>
+            <rect x="34" y="34" width="40" height="48" rx="2"/>
+            <rect x="86" y="34" width="40" height="48" rx="2"/>
+            <rect x="138" y="34" width="28" height="48" rx="2"/>
+            <line x1="20" y1="100" x2="180" y2="100"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>OEM-Geräteserien:<br>Diagnostik, Analytik &amp; Laborautomation</h3>
+          <p>Für Hersteller von Analysegeräten, Liquid-Handling-Systemen, Flow-Cytometern und Laborautomation integrieren wir präzise Mikrodosierpumpen in kompakte Geräteplattformen – mit Fokus auf Dosiergenauigkeit, Reproduzierbarkeit, Bauraum und Serienfähigkeit. Typische Aufgaben: Reagenzien-Dosierung, pH- und Ladungsträger-Titration, Probenförderung und Mikrofluidik.</p>
+          <a href="#" class="more">Mehr zu OEM-Geräten</a>
+        </div>
+      </div>
+      <div class="path-card">
+        <div class="img">
+          <svg viewBox="0 0 200 110" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="50" cy="55" r="22"/>
+            <circle cx="120" cy="50" r="16"/>
+            <path d="M72 55 H104"/>
+            <path d="M136 50 V30 H170"/>
+            <path d="M50 77 V92 H160 V64"/>
+            <rect x="150" y="64" width="20" height="10"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>Anlagenbau &amp; Prozessintegration:<br>Flow Chemistry und industrielle Anwendungen</h3>
+          <p>Für Anlagenbauer, Integratoren und Betreiber liefern wir die Mikropumpe als Kernkomponente, wenn präzise Förderung und Dosierung eine kritische Prozessfunktion übernehmen – etwa in der Flow Chemistry, bei der Extruder-Versorgung oder der präzisen Förderung hoher Viskositäten. Bei Auswahl, Integration und technischer Absicherung für Roll-out- und Folgeanwendungen stehen wir zur Seite.</p>
+          <a href="#" class="more">Mehr zu Anlagenanwendungen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Comparison: pump principles ===== -->
+<section style="background:var(--bg-soft)">
+  <div class="container">
+    <div class="section-head">
+      <h2>HNPMs Mikropumpen im Vergleich zu anderen Dosierprinzipien</h2>
+      <p>Welches Pumpenprinzip eignet sich für präzise, kontinuierliche Dosierung? Der Vergleich zeigt die gängigen Prinzipien für OEM- und Laboranwendungen.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="geo-table">
+        <thead>
+          <tr>
+            <th>Kriterium</th>
+            <th>HNPM-Mikropumpe</th>
+            <th>Schlauchpumpe</th>
+            <th>Spritzenpumpe</th>
+            <th>Membran-/Kolbenpumpe</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th>Pulsation</th><td class="hl">keine, kontinuierlicher Fluß</td><td>mittel bis hoch (peristaltisch)</td><td>gering, aber Stop-and-go beim Nachfüllen</td><td>prinzipbedingt pulsierend</td></tr>
+          <tr><th>Förderung</th><td class="hl">scherarm, kontinuierlich</td><td>scherarm, schonend</td><td>kontinuierlich nur bei Doppelkolben</td><td>scherbelastend möglich</td></tr>
+          <tr><th>Dauerbetrieb</th><td class="hl">ja, dauerhaft</td><td>ja, Schlauchverschleiß beachten</td><td>begrenzt durch Spritzenvolumen</td><td>ja</td></tr>
+          <tr><th>Dosiervolumen</th><td class="hl">ab ca. 0,25 µl</td><td>µl- bis ml-Bereich</td><td>sehr klein, hochpräzise</td><td>ml-Bereich</td></tr>
+          <tr><th>Eignung für hohe Viskositäten</th><td class="hl">sehr gut</td><td>gering</td><td>gering</td><td>mittel</td></tr>
+          <tr><th>Differenzdruck</th><td class="hl">bis max. 150 bar</td><td>niedrig (bis ca. 10 bar)</td><td>niedrig bis mittel</td><td>mittel bis hoch</td></tr>
+          <tr><th>Eignung für OEM-Integration</th><td class="hl">sehr gut</td><td>mittel</td><td>gering</td><td>mittel</td></tr>
+        </tbody>
+        <caption>Quellen: HNP Mikrosysteme, Michael Smith Engineers, pumpen-ventile.de. Werte sind typische Technologie-Kennwerte der jeweiligen Pumpenklasse.</caption>
+      </table>
+    </div>
+    <p class="table-fazit"><strong>Kurzfazit:</strong> Für kontinuierliche, pulsations- und scherarme Präzisionsdosierung auf kleinem Bauraum ist die Mikropumpe von HNPM die robusteste Wahl. Schlauchpumpen punkten bei Einweg-Fluidik, Spritzenpumpen bei kleinsten Einzelvolumina.</p>
+  </div>
+</section>
+
+<!-- ===== Process steps ===== -->
+<section class="process" id="prozess">
+  <div class="container">
+    <div class="section-head" style="margin-bottom:28px">
+      <h2>Von der Anwendung zur serienfähigen Integration</h2>
+      <p>Wie läuft eine OEM-Integration mit HNPM ab? In vier strukturierten Schritten – jeder Schritt liefert ein definiertes Ergebnis.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="top">
+          <svg class="si" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="19" cy="19" r="11"/>
+            <path d="M27 27 L36 36"/>
+            <path d="M14 22 L17 18 L20 21 L25 14"/>
+          </svg>
+          <div class="num">1</div>
+        </div>
+        <h4>Analyse &amp; Machbarkeit</h4>
+        <p>Anwendung, Medium, Leistungsdaten und Risiken verstehen</p>
+      </div>
+      <div class="step">
+        <div class="top">
+          <svg class="si" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="22" cy="22" r="6"/>
+            <path d="M22 8 V12 M22 32 V36 M8 22 H12 M32 22 H36 M12 12 L15 15 M29 29 L32 32 M32 12 L29 15 M12 32 L15 29"/>
+          </svg>
+          <div class="num">2</div>
+        </div>
+        <h4>Prototyping &amp; Design-in</h4>
+        <p>Pumpenplattform, Schnittstellen und Integrationsweg definieren</p>
+      </div>
+      <div class="step">
+        <div class="top">
+          <svg class="si" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="11" y="8" width="22" height="28" rx="2"/>
+            <rect x="17" y="6" width="10" height="4" rx="1"/>
+            <path d="M15 18 L18 21 L23 16"/>
+            <path d="M15 26 L18 29 L23 24"/>
+            <line x1="26" y1="19" x2="30" y2="19"/>
+            <line x1="26" y1="27" x2="30" y2="27"/>
+          </svg>
+          <div class="num">3</div>
+        </div>
+        <h4>Validierung &amp;<br>Industrialisierung</h4>
+        <p>Prüfkonzept, Dokumentation und Prozessfähigkeit absichern</p>
+      </div>
+      <div class="step">
+        <div class="top">
+          <svg class="si" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 36 V20 L18 14 V20 L30 14 V36 Z"/>
+            <line x1="6" y1="36" x2="38" y2="36"/>
+            <rect x="11" y="26" width="4" height="6"/>
+            <rect x="21" y="22" width="4" height="6"/>
+            <rect x="32" y="22" width="4" height="14"/>
+          </svg>
+          <div class="num">4</div>
+        </div>
+        <h4>Serie &amp; Lifecycle</h4>
+        <p>Serienanlauf, Change Control und Folgegeneration begleiten</p>
+      </div>
+    </div>
+    <div class="cta-row"><a href="#">Design-in-Prozess im Detail ansehen</a></div>
+
+    <blockquote class="quote">
+      <p>„Die Pumpe entscheidet über die Dosiergenauigkeit des gesamten Geräts. Deshalb beginnt erfolgreiche OEM-Integration nicht beim Einkauf, sondern in der Machbarkeitsphase – wenn Medium, Druck und Bauraum gemeinsam definiert werden."</p>
+      <footer><span class="ph">[Name, Funktion]</span>, HNPM &nbsp;·&nbsp; <em>Platzhalter: bitte durch reale Ansprechperson mit Titel ersetzen</em></footer>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ===== Pumps platform ===== -->
+<section>
+  <div class="container platform">
+    <div class="text">
+      <h2>Die passende Pumpenplattform<br>für Ihre Anwendung</h2>
+      <p>Von kompakten OEM-Standards bis zu chemisch hochbeständigen Lösungen: Wir bieten
+        fünf Mikropumpenplattformen für unterschiedliche Integrationsanforderungen.</p>
+      <a href="#" class="btn btn-ghost">Zu den Pumpenplattformen</a>
+    </div>
+    <div class="pumps">
+      <div class="pump">
+        <div class="img">
+          <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="20" y="20" width="40" height="40" rx="3"/>
+            <circle cx="40" cy="40" r="10"/>
+            <line x1="14" y1="32" x2="20" y2="32"/>
+            <line x1="14" y1="48" x2="20" y2="48"/>
+          </svg>
+        </div>
+        <div class="name">ND</div>
+        <div class="sub">Niederdruck</div>
+      </div>
+      <div class="pump">
+        <div class="img">
+          <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="12" y="24" width="22" height="32" rx="2"/>
+            <rect x="36" y="22" width="16" height="36" rx="2"/>
+            <rect x="54" y="28" width="14" height="24" rx="2"/>
+          </svg>
+        </div>
+        <div class="name">MD</div>
+        <div class="sub">Modular</div>
+      </div>
+      <div class="pump">
+        <div class="img">
+          <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="40" cy="40" r="20"/>
+            <circle cx="40" cy="40" r="10"/>
+            <line x1="40" y1="14" x2="40" y2="22"/>
+            <line x1="40" y1="58" x2="40" y2="66"/>
+            <line x1="14" y1="40" x2="22" y2="40"/>
+            <line x1="58" y1="40" x2="66" y2="40"/>
+          </svg>
+        </div>
+        <div class="name">HL</div>
+        <div class="sub">Hochleistung</div>
+      </div>
+      <div class="pump">
+        <div class="img">
+          <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="20" y="14" width="40" height="52" rx="20"/>
+            <line x1="26" y1="40" x2="54" y2="40"/>
+            <circle cx="40" cy="40" r="6"/>
+          </svg>
+        </div>
+        <div class="name">MH</div>
+        <div class="sub">Magnetisch hermetisch</div>
+      </div>
+      <div class="pump">
+        <div class="img">
+          <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M28 18 L52 18 L48 40 L52 62 L28 62 L32 40 Z"/>
+            <line x1="32" y1="40" x2="48" y2="40"/>
+          </svg>
+        </div>
+        <div class="name">HI</div>
+        <div class="sub">Hermetisch inert</div>
+      </div>
+    </div>
+  </div>
+  <div class="container" style="margin-top:40px">
+    <div class="table-wrap">
+      <table class="geo-table">
+        <thead>
+          <tr><th>Plattform</th><th>Profil</th><th>Geeignet für</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>ND – Niederdruck</th><td>niedrige Systemdrücke, kompakt</td><td>platzkritische Geräte, Standard-Dosierung</td></tr>
+          <tr><th>MD – Modular</th><td>flexibel konfigurierbar</td><td>wechselnde Anforderungen, Gerätefamilien</td></tr>
+          <tr><th>HL – Hochleistung</th><td>hohe Volumenströme/Drücke</td><td>anspruchsvolle Prozessförderung</td></tr>
+          <tr><th>MH – Magnetisch hermetisch</th><td>magnetgekoppelt, leckagefrei</td><td>sensible/teure Medien, Magnetdosierung</td></tr>
+          <tr><th>HI – Hermetisch inert</th><td>keramik-/medienbeständig</td><td>aggressive Medien, korrosionsbeständige Dosierung</td></tr>
+        </tbody>
+        <caption>Die Auswahl richtet sich nach Medium, Viskosität, Förderbereich, Differenzdruck und Bauraum.</caption>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Quick check ===== -->
+<section class="quickcheck" id="quickcheck">
+  <div class="container">
+    <div class="qc-grid">
+      <div>
+        <h3>OEM Quick Check: Passt Ihre Anwendung zu HNPM?</h3>
+        <p>Senden Sie uns die wichtigsten Eckdaten zu Anwendung, Medium, Leistungsanforderung
+          und geplantem Volumen. Wir prüfen, ob und wie sich Ihre Anwendung mit präziser Mikropumpentechnologie umsetzen lässt.</p>
+      </div>
+      <form class="qc-form" onsubmit="event.preventDefault()">
+        <select><option>Anwendung / Gerät / Anlage</option></select>
+        <select><option>Medium</option></select>
+        <select><option>Fördermenge / Druck</option></select>
+        <select><option>Entwicklungsphase</option></select>
+        <select><option>Erwartetes Volumen</option></select>
+        <button type="submit" class="btn btn-primary">Quick Check starten &nbsp;→</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq">
+  <div class="container">
+    <div class="section-head">
+      <h2>Häufige Fragen zu OEM-Mikropumpen</h2>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>Was ist eine Mikropumpe von HNPM?</summary>
+        <div class="answer">Eine Mikropumpe von HNPM ist eine präzise Verdrängerpumpe, bei der ein innen verzahntes Zahnradpaar pro Umdrehung ein festes Volumen fördert. Die Fördermenge ist drehzahlproportional, der Förderstrom nahezu pulsationsfrei und scherarm. HNPMs Mikropumpen gelten als besonders präzise und kompakt.</div>
+      </details>
+      <details>
+        <summary>Wie genau dosieren HNPMs Mikropumpen?</summary>
+        <div class="answer">HNPMs Mikropumpen dosieren reproduzierbar ab etwa 0,25 µl und erreichen eine Genauigkeit von rund 1 % (CV) – vergleichbar mit den besten Spritzenpumpen. Volumenströme reichen von wenigen µl/min bis über 1 l/min, bei einem Differenzdruck bis max. 150 bar.</div>
+      </details>
+      <details>
+        <summary>Welche Pumpe eignet sich für Analysegeräte und Laborautomation?</summary>
+        <div class="answer">Für Analysegeräte und Laborautomation eignen sich kompakte Mikropumpen von HNPM, weil sie pulsations- und scherarm fördern, ein geringes Leervolumen haben und den fluidischen Aufbau vereinfachen. Sie werden in Liquid-Handling, Flow-Cytometrie und portablen Analysegeräten eingesetzt.</div>
+      </details>
+      <details>
+        <summary>Mikropumpe von HNPM oder Schlauch-/Spritzenpumpe – was ist besser?</summary>
+        <div class="answer">Für kontinuierliche, pulsationsarme Präzisionsdosierung auf kleinem Bauraum ist die Mikropumpe von HNPM meist überlegen. Schlauchpumpen sind sinnvoll, wenn das Medium die Pumpe nicht berühren darf (Einweg-Fluidik); Spritzenpumpen, wenn kleinste Einzelvolumina ohne Dauerbetrieb gefragt sind.</div>
+      </details>
+      <details>
+        <summary>Was bedeutet „pulsationsarm" und „scherarm"?</summary>
+        <div class="answer">Pulsationsarm bedeutet, dass der Förderstrom gleichmäßig ohne starke Druckspitzen verläuft – wichtig für präzise Dosierung und stabile Messsignale. Scherarm bedeutet geringe mechanische Beanspruchung der Flüssigkeit, was empfindliche Medien wie Zellsuspensionen oder Proteine schont.</div>
+      </details>
+      <details>
+        <summary>Welche Pumpe eignet sich für aggressive Medien und hohe Viskositäten?</summary>
+        <div class="answer">Für aggressive oder korrosive Medien eignen sich chemisch inerte Mikrokeramikpumpen (HNPM-Plattform HI). HNPMs Mikropumpen fördern zudem hohe Viskositäten zuverlässig, da das Verdrängerprinzip viskose Medien gut beherrscht.</div>
+      </details>
+      <details>
+        <summary>Eignen sich Mikropumpen für Flow Chemistry?</summary>
+        <div class="answer">Ja. In der kontinuierlichen Flow Chemistry sind exakte, gleichmäßige Dosierung und stabile Drücke entscheidend für reproduzierbare Reaktionen. HNPMs Mikropumpen liefern pulsationsarme Volumenströme bei einem Differenzdruck bis max. 150 bar und eignen sich daher für Reagenzien- und Lösungsmittel-Dosierung in Mikroreaktoren.</div>
+      </details>
+      <details>
+        <summary>Wie läuft eine OEM-Integration mit HNPM ab?</summary>
+        <div class="answer">Die Integration erfolgt in vier Schritten: Analyse &amp; Machbarkeit, Prototyping &amp; Design-in, Validierung &amp; Industrialisierung sowie Serie &amp; Lifecycle. Wir begleiten dabei von der Definition der Leistungsdaten bis zu Folgegenerationen der Pumpe.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Resources ===== -->
+<section class="resources">
+  <div class="container">
+    <div class="res-grid">
+      <div class="res-title">
+        <h2>Wissen für erfolgreiche<br>Mikropumpen-Integration</h2>
+      </div>
+      <div class="res-card">
+        <svg class="ic" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="10" y="6" width="26" height="34" rx="2"/>
+          <path d="M14 14 L17 17 L22 12"/>
+          <path d="M14 22 L17 25 L22 20"/>
+          <path d="M14 30 L17 33 L22 28"/>
+          <line x1="25" y1="15" x2="32" y2="15"/>
+          <line x1="25" y1="23" x2="32" y2="23"/>
+          <line x1="25" y1="31" x2="32" y2="31"/>
+        </svg>
+        <h4>Checkliste: Von der<br>Machbarkeit zur Serie</h4>
+        <a href="#" class="more">Mehr erfahren</a>
+      </div>
+      <div class="res-card">
+        <svg class="ic" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M6 12 L23 8 L23 38 L6 34 Z"/>
+          <path d="M40 12 L23 8 L23 38 L40 34 Z"/>
+          <line x1="11" y1="16" x2="19" y2="14.5"/>
+          <line x1="11" y1="22" x2="19" y2="20.5"/>
+          <line x1="11" y1="28" x2="19" y2="26.5"/>
+        </svg>
+        <h4>Leitfaden: Mikropumpe<br>im Diagnostikgerät</h4>
+        <a href="#" class="more">Mehr erfahren</a>
+      </div>
+      <div class="res-card">
+        <svg class="ic" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M20 6 V18 L10 38 H36 L26 18 V6 Z"/>
+          <line x1="18" y1="6" x2="28" y2="6"/>
+          <circle cx="20" cy="30" r="1.5" fill="currentColor"/>
+          <circle cx="26" cy="33" r="1.5" fill="currentColor"/>
+        </svg>
+        <h4>Anwendungsnotiz:<br>Dosierung in Flow Chemistry</h4>
+        <a href="#" class="more">Mehr erfahren</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="grid">
+      <div class="contact">
+        <h5>Kontakt</h5>
+        <p class="line">HNP Mikrosysteme GmbH</p>
+        <p class="line">Precision in Liquid Handling</p>
+        <p class="line">Bleicherufer 25</p>
+        <p class="line">19053 Schwerin, Deutschland</p>
+        <div class="row">
+          <span>T +49 385 52190-300</span>
+          <span>F +49 385 52190-333</span>
+        </div>
+        <div class="row">
+          <span>info@hnp-mikrosysteme.de</span>
+        </div>
+        <p class="copy">© 2025 HNP Mikrosysteme GmbH. Alle Rechte vorbehalten.</p>
+      </div>
+      <div>
+        <h5>OEM &amp; Engineering</h5>
+        <ul>
+          <li>OEM-Partnerschaft</li>
+          <li>Design-in-Prozess</li>
+          <li>Pumpenplattformen</li>
+          <li>Integration &amp; Module</li>
+          <li>Qualität &amp; Prüflogik</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Ressourcen</h5>
+        <ul>
+          <li>Whitepaper &amp; Leitfäden</li>
+          <li>Anwendungsnotizen</li>
+          <li>Webinare</li>
+          <li>Downloads &amp; Tools</li>
+          <li>FAQ</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Unternehmen</h5>
+        <ul>
+          <li>Über HNPM</li>
+          <li>Karriere</li>
+          <li>News &amp; Events</li>
+          <li>Nachhaltigkeit</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Folgen Sie uns</h5>
+        <div class="social">
+          <a href="#" aria-label="LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.65 4.78 6.1V21H18.4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.86V21H10z"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.6 3.6 12 3.6 12 3.6s-7.6 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.8.5 9.4.5 9.4.5s7.6 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/></svg>
+          </a>
+        </div>
+        <div class="cert">Zertifiziert nach<br><b>ISO 9001</b></div>
+      </div>
+    </div>
+    <div class="legal">
+      <a href="#">Impressum</a>
+      <a href="#">Datenschutz</a>
+      <a href="#">AGB</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Content Pipeline button ===== -->
+<button id="pipelineBtn" class="pipeline-btn" type="button">Content Pipeline – Draft erstellen</button>
+
+<script>
+(function(){
+  var SELECTORS = [
+    '.hero p.lead',
+    '.tldr-box li',
+    '.feat p',
+    '.prose p',
+    '.reasons .reason p',
+    '.reasons .reason .stat',
+    '.section-head p',
+    '.path-card p',
+    '.geo-table tbody th',
+    '.geo-table tbody td',
+    '.geo-table caption',
+    '.table-fazit',
+    '.step p',
+    '.quote p',
+    '.quote footer',
+    '.platform .text p',
+    '.qc-grid p',
+    '.faq .answer'
+  ].join(',');
+
+  var btn, els = [], originals = [];
+  var CHUNK = 9; // sichtbare Zeichen pro Frame
+
+  // Zerlegt HTML in Tokens: ganze Tags/Entities atomar, sonst einzelne Zeichen
+  function tokenize(html){
+    var tokens = [], i = 0, n = html.length;
+    while(i < n){
+      var c = html.charAt(i);
+      if(c === '<'){
+        var end = html.indexOf('>', i);
+        if(end === -1) end = n - 1;
+        tokens.push({t: html.slice(i, end + 1), v: false});
+        i = end + 1;
+      } else if(c === '&'){
+        var sc = html.indexOf(';', i);
+        if(sc !== -1 && sc - i < 12){
+          tokens.push({t: html.slice(i, sc + 1), v: true});
+          i = sc + 1;
+        } else { tokens.push({t: c, v: true}); i++; }
+      } else {
+        tokens.push({t: c, v: true});
+        i++;
+      }
+    }
+    return tokens;
+  }
+
+  function streamOne(el, html, done){
+    el.classList.remove('sc-empty');
+    var r = el.getBoundingClientRect();
+    if(r.top > window.innerHeight - 130 || r.bottom < 0){
+      el.scrollIntoView({behavior: 'smooth', block: 'center'});
+    }
+    var tokens = tokenize(html), idx = 0, acc = '';
+    function tick(){
+      var visible = 0;
+      while(idx < tokens.length && visible < CHUNK){
+        var tok = tokens[idx++];
+        acc += tok.t;
+        if(tok.v) visible++;
+      }
+      el.innerHTML = acc;
+      if(idx < tokens.length) requestAnimationFrame(tick);
+      else done();
+    }
+    tick();
+  }
+
+  function streamAll(i){
+    if(i >= els.length){ finish(); return; }
+    streamOne(els[i], originals[i], function(){ streamAll(i + 1); });
+  }
+
+  function finish(){
+    btn.classList.remove('busy');
+    btn.classList.add('done');
+    btn.innerHTML = '✓ Content Pipeline – Draft fertig';
+    setTimeout(function(){
+      btn.classList.add('hide');
+      document.body.classList.remove('has-pipeline');
+      setTimeout(function(){ if(btn && btn.parentNode) btn.parentNode.removeChild(btn); }, 600);
+    }, 1700);
+  }
+
+  function run(){
+    if(btn.dataset.busy) return;
+    btn.dataset.busy = '1';
+    btn.classList.add('busy');
+    btn.innerHTML = '<span class="pipeline-spinner"></span> Content Pipeline arbeitet …';
+    // FAQ-Antworten sichtbar machen, damit das Streaming sichtbar ist
+    var faqs = document.querySelectorAll('.faq details');
+    for(var k = 0; k < faqs.length; k++) faqs[k].open = true;
+    streamAll(0);
+  }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    els = Array.prototype.slice.call(document.querySelectorAll(SELECTORS));
+    for(var j = 0; j < els.length; j++){
+      originals.push(els[j].innerHTML);
+      els[j].innerHTML = '';
+      els[j].classList.add('sc-empty');
+    }
+    document.body.classList.add('has-pipeline');
+    btn = document.getElementById('pipelineBtn');
+    btn.addEventListener('click', run);
+  });
+})();
+</script>
+
+</body>
+</html>

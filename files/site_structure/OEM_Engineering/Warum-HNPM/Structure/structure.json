@@ -1,0 +1,107 @@
+[
+  {
+    "page_name": "OEM Engineering Warum HNPM",
+    "sections": [
+      {
+        "section_name": "Hero",
+        "section_type": "Hero Banner",
+        "generation_guidance": "Short, process- and partnership-oriented B2B hero copy for the 'Warum HNPM' page of the OEM engineering area. Lead with the collaboration promise, not the pump product: HNPM as an engineering partner that solves demanding fluidics tasks jointly from concept to series. Use a concise eyebrow, a solution-focused main heading, and one subheadline that names the target group (OEM device series and OEM-adjacent systems) and the core value of a reliable engineering partnership. Avoid marketing words like 'innovativ' or 'revolutionaer'; prefer 'ermoeglicht/unterstuetzt/gewaehrleistet'.",
+        "structure": {
+          "eyebrow": "short category label for the OEM engineering / why-HNPM page",
+          "heading": "process- and partnership-oriented heading positioning HNPM as an OEM engineering partner",
+          "subheadline": "brief line naming the target audience and the value of a trusted fluidic engineering partnership"
+        }
+      },
+      {
+        "section_name": "Partnership Value Proposition",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 60-90 words. One concise paragraph directly below the hero stating the central reason to choose HNPM: it does not sell a standard pump but a collaboration, integrating precise micro annular gear pump technology into repeatable OEM applications from concept to series. Factual, confident, solution-oriented tone. No feature list here, no bullet points.",
+        "structure": {
+          "heading": "section heading for the core reason to partner with HNPM",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Reasons To Choose HNPM",
+        "section_type": "Cards",
+        "generation_guidance": "4 compact cards. Add a short section heading and 1 introductory sentence. Each card names one concrete strength that differentiates HNPM as an OEM engineering partner (for example engineering partnership instead of a catalog product, in-house manufacturing depth, complete path from feasibility to series, certified and reproducible quality). Title of max. 4 words plus 1 short, outcome-focused sentence tied to the customer's process benefit. No buttons, images, or links.",
+        "structure": {
+          "heading": "section heading introducing the main reasons to choose HNPM",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Answers For Every Role",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 110-150 words. Address that several roles decide together on an OEM project. Start with one short explanatory paragraph, then a checklist that speaks to each decision-maker perspective: the development engineer (technical fit, specifications, tolerances, media), purchasing (supply security, certification, total cost of ownership), and management (risk, series capability, lifecycle). Each checklist item states concretely what HNPM provides for that concern, in technical language and without unsubstantiated promises.",
+        "structure": {
+          "heading": "question-style heading about what HNPM offers each decision-maker role",
+          "body": [
+            {
+              "type": "paragraph"
+            },
+            {
+              "type": "checklist"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "How Collaboration Works",
+        "section_type": "Text Section",
+        "generation_guidance": "Short, transparent overview of the collaboration sequence that OEM buyers explicitly look for. Use one question-style heading and a checklist that makes the process visible: feasibility, design-in, prototyping, series release, lifecycle support. Each checklist item names one step in concise technical language and states what happens in it. This section lowers the perceived hurdle of working with HNPM.",
+        "structure": {
+          "heading": "question-style heading about how a collaboration with HNPM proceeds",
+          "body": [
+            {
+              "type": "checklist"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Trust And Credibility",
+        "section_type": "Cards",
+        "generation_guidance": "3 trust cards. Add a short section heading and 1 introductory sentence. Each card conveys a concrete, verifiable credibility signal relevant to OEM decision-makers, for example manufacturing depth and in-house production, certified quality (e.g. ISO 9001), and proven series capability with lifecycle support across reference industries. Title of max. 4 words plus 1 short factual sentence. Avoid unsubstantiated promises; no buttons or images.",
+        "structure": {
+          "heading": "section heading for the trust and credibility signals",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Technical Substance",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 90-130 words. Provide scannable technical substance for engineers to prove technical fit. Start with one short paragraph, then a compact list of the key technical parameters HNPM covers (e.g. volume flow range, pressure, media and viscosities, wetted materials, temperature range, tolerances). Use concrete, verifiable wording where possible; keep specifications un-gated to build trust without friction.",
+        "structure": {
+          "heading": "question-style heading about the technical parameters that prove HNPM's fit",
+          "body": [
+            {
+              "type": "paragraph"
+            },
+            {
+              "type": "list"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "FAQ",
+        "section_type": "FAQ",
+        "generation_guidance": "5-6 questions with the answer stated directly in the first sentence (answer-first, for AEO/GEO). Use fully question-formulated headings. Cover the most common OEM objections and trust questions: minimum quantities and series volumes, degree of individualization, regulatory and documentation evidence, lead times from feasibility to series, protection of customer know-how / IP, and supply security and long-term availability. Answers 2-3 concise sentences each, factual and verifiable.",
+        "structure": {}
+      }
+    ]
+  }
+]

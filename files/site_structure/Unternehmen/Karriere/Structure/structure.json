@@ -1,0 +1,123 @@
+[
+  {
+    "page_name": "Karriere",
+    "sections": [
+      {
+        "section_name": "Hero",
+        "section_type": "Hero Banner",
+        "generation_guidance": "Employer-branding hero copy for the career page of a high-tech B2B mid-sized company (micro dosing technology). Use a short career-focused eyebrow, one clear and inviting main heading that addresses potential applicants, and one supporting subheadline that condenses the employer value proposition (flexible work, development, strong team). Keep it confident, authentic, and human rather than salesy.",
+        "structure": {
+          "eyebrow": "short career or employer category label",
+          "heading": "main career hero heading addressing potential applicants",
+          "subheadline": "brief supporting line summarizing the employer value proposition"
+        }
+      },
+      {
+        "section_name": "Why Us Employer Value Proposition",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 80-110 words. One section heading and one concise paragraph that explains why this company is an attractive employer, followed by a short checklist of 3-5 concrete, credible reasons (e.g. innovative high-tech mid-sized company, meaningful products, stable and long-established, strong team, development opportunities). Focus on the benefit for the applicant, keep it authentic and free of empty superlatives.",
+        "structure": {
+          "heading": "section heading answering 'why work here'",
+          "body": [
+            {
+              "type": "paragraph"
+            },
+            {
+              "type": "checklist"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Benefits",
+        "section_type": "Cards",
+        "generation_guidance": "4 benefit cards with a section heading and one short intro sentence above them. Group the offered benefits thematically: (1) Work-Life-Balance (flextime, mobile work, family-friendly hours), (2) Gesundheit & Soziales (company pension, company doctor, company bike, team events), (3) Weiterentwicklung (thorough onboarding, internal and external training), (4) Moderne Ausstattung (modern equipment and communication tools). Each card: a short title and 1-2 concise sentences. Concretize where possible instead of using buzzwords.",
+        "structure": {
+          "heading": "section heading introducing the benefits",
+          "intro": "one short sentence introducing the benefit overview",
+          "cards": [
+            {
+              "title": "benefit category title",
+              "text": "1-2 concise sentences describing the benefit"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Culture And Everyday Work",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 70-100 words. One section heading and one authentic paragraph giving an honest impression of the day-to-day work, team collaboration, company size and regional roots (Schwerin). Optionally add a short list of a few characteristic aspects of the working culture. Keep it genuine and concrete, avoid stock-photo clichés and marketing fluff.",
+        "structure": {
+          "heading": "section heading for culture and everyday work",
+          "body": [
+            {
+              "type": "paragraph"
+            },
+            {
+              "type": "list"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Fields Of Work",
+        "section_type": "Cards",
+        "generation_guidance": "6 cards with a section heading and one short intro sentence above them, representing the relevant job/field areas the company hires for: Entwicklung & Konstruktion, Antriebs- und Steuerungstechnik, Softwareentwicklung, Montage & Qualitätssicherung, Verwaltung, Internationaler Vertrieb. Each card: a short title (the field) and 1-2 sentences describing typical tasks and what makes the area attractive. Ignore concrete open positions, buttons and forms.",
+        "structure": {
+          "heading": "section heading introducing the fields of work",
+          "intro": "one short sentence introducing the fields of work",
+          "cards": [
+            {
+              "title": "field of work title",
+              "text": "1-2 sentences describing typical tasks in this field"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Entry Opportunities",
+        "section_type": "Cards",
+        "generation_guidance": "4 cards with a section heading and one short intro sentence above them, addressing different career stages: Ausbildung, Studium & Praktikum, Berufseinsteiger, Berufserfahrene. Each card: a short title and 1-2 sentences on what this group can expect and how to get started. Keep it welcoming and orientation-giving.",
+        "structure": {
+          "heading": "section heading introducing entry opportunities",
+          "intro": "one short sentence introducing the entry paths",
+          "cards": [
+            {
+              "title": "entry group title",
+              "text": "1-2 sentences describing this entry path"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Application Process",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 70-100 words. One section heading and one short paragraph that reassures applicants and reduces friction (quick, simple application), followed by an ordered list of the concrete process steps (e.g. Bewerbung eingehen, Sichtung und Rückmeldung, Kennenlerngespräch, Entscheidung und Onboarding). Mention that an initiative application (Initiativbewerbung) is welcome when no fitting position is open. Keep it transparent and factual.",
+        "structure": {
+          "heading": "section heading for the application process",
+          "body": [
+            {
+              "type": "paragraph"
+            },
+            {
+              "type": "list"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "FAQ",
+        "section_type": "FAQ",
+        "generation_guidance": "5-6 question-and-answer pairs covering common applicant questions: required application documents, expected response time, possibility of mobile/flexible work, career changers (Quereinstieg), initiative applications, and onboarding/training. Keep answers short, concrete and honest.",
+        "structure": {
+          "items": [
+            {
+              "question": "common applicant question",
+              "answer": "short, concrete answer"
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

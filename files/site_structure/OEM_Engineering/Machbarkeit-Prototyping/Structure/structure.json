@@ -1,0 +1,110 @@
+[
+  {
+    "page_name": "OEM Engineering Machbarkeit & Prototyping",
+    "sections": [
+      {
+        "section_name": "Hero",
+        "section_type": "Hero Banner",
+        "generation_guidance": "Short, process-oriented B2B hero copy for an OEM feasibility & prototyping page. Lead with the partnership/engineering promise, not the pump product: before series commitment, HNPM verifies with the customer whether a fluidic task is technically feasible and turns it into a testable prototype. Use a concise eyebrow, a solution-focused main heading built around de-risking the development through feasibility study and prototyping, and one subheadline that names the target group (OEM device series and OEM-adjacent systems) and the core outcome: reducing technical and commercial risk early by validating requirements on a real prototype before series. Avoid marketing words like 'innovativ' or 'revolutionaer'; prefer 'ermoeglicht/unterstuetzt/gewaehrleistet'.",
+        "structure": {
+          "eyebrow": "short category label for OEM engineering / feasibility & prototyping",
+          "heading": "process- and partnership-oriented feasibility & prototyping heading",
+          "subheadline": "brief line naming the target audience and the value of validating feasibility and building a testable prototype before series"
+        }
+      },
+      {
+        "section_name": "Feasibility Value Proposition",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 60-90 words. One concise paragraph directly below the hero stating the central engineering benefit: a feasibility study and prototype let the customer confirm technical suitability and operating points on real hardware before committing to series tooling and costs, so risks are identified and resolved early rather than discovered in production. Factual, confident, solution-oriented tone. No feature list here, no bullet points.",
+        "structure": {
+          "heading": "section heading for the core feasibility & prototyping value proposition",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "What A Feasibility Study Answers",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 110-150 words. Explain what a feasibility study at HNPM examines and why answering these questions early lowers technical and commercial risk. Start with one short explanatory paragraph, then a compact list of the concrete questions the study clarifies (e.g. whether the required volume flow and pressure are achievable, media and material compatibility, achievable dosing accuracy and repeatability, thermal and chemical operating limits, required interfaces and installation space, and whether the concept is series- and cost-capable), and close with one short paragraph linking a clear feasibility result to a confident go/no-go decision. Each point should be tied to its process benefit, not stated as a bare feature.",
+        "structure": {
+          "heading": "question-style heading about what a feasibility study actually answers",
+          "body": [
+            {
+              "type": "paragraph"
+            },
+            {
+              "type": "list"
+            },
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "From Feasibility To Prototype Process",
+        "section_type": "Text Section",
+        "generation_guidance": "Core section that OEM buyers explicitly look for: make the collaboration sequence transparent from first inquiry to a validated prototype. Use one question-style heading and a checklist that makes the path visible: requirements and application analysis, feasibility assessment and operating-point definition, concept and design, prototype build and sampling, testing and validation against the requirements, and transition to design-in / series release. Each checklist item names one step in concise technical language and states what happens in it and what the customer receives (e.g. feasibility report, functional prototype, test results). This is the section that lowers the perceived hurdle of collaboration.",
+        "structure": {
+          "heading": "question-style heading about how the path from feasibility to prototype proceeds step by step",
+          "body": [
+            {
+              "type": "checklist"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Perspectives Addressed",
+        "section_type": "Cards",
+        "generation_guidance": "3 compact cards. Add a short section heading and 1 introductory sentence. Each card addresses one decision-making role in the OEM buying process and how feasibility & prototyping serves it: the development engineer (validated specifications, operating points, tolerances and reproducibility on real hardware), purchasing (early cost and supply clarity, reduced risk of late redesign, total cost of ownership), and management (de-risked go/no-go decision and confidence in series capability). Title of max. 4 words plus 1 short, outcome-focused sentence. No buttons, images, or links.",
+        "structure": {
+          "heading": "section heading introducing the roles feasibility & prototyping addresses",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Technical Parameters Validated",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 90-130 words. Provide scannable technical substance for engineers so they can judge the technical fit and what a prototype demonstrates. Start with one short paragraph, then a compact list of the technical parameters verified during feasibility and prototyping (e.g. volume flow range, pressure, dosing accuracy and repeatability, media and viscosities, wetted materials and chemical compatibility, temperature range, tolerances, and interfaces). Use concrete, verifiable wording where possible; keep specifications un-gated to build trust without friction.",
+        "structure": {
+          "heading": "question-style heading about the technical parameters validated during feasibility and prototyping",
+          "body": [
+            {
+              "type": "paragraph"
+            },
+            {
+              "type": "list"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Why HNPM For Feasibility & Prototyping",
+        "section_type": "Cards",
+        "generation_guidance": "3 trust cards. Add a short section heading and 1 introductory sentence. Each card conveys a concrete credibility signal relevant to OEM decision-makers across roles (engineering, purchasing, management), for example in-house manufacturing depth and engineering competence for fast prototype iterations, certified quality (e.g. ISO 9001) and documented, reproducible test results, and a seamless transition from prototype to design-in and series. Title of max. 4 words plus 1 short factual sentence. Avoid unsubstantiated promises; no buttons or images.",
+        "structure": {
+          "heading": "section heading for why HNPM is the right feasibility & prototyping partner",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "FAQ",
+        "section_type": "FAQ",
+        "generation_guidance": "5-6 questions with the answer stated directly in the first sentence (answer-first, for AEO/GEO). Use fully question-formulated headings. Cover the most common OEM objections around feasibility and prototyping: how long a feasibility study and a prototype take, what a feasibility study costs or whether it is chargeable, what deliverables the customer receives (feasibility report, prototype, test results), how many prototype iterations are typical, protection of customer know-how / IP during prototyping, and how the prototype transitions into design-in and series. Answers 2-3 concise sentences each, factual and verifiable.",
+        "structure": {}
+      }
+    ]
+  }
+]

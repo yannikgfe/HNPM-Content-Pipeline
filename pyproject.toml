@@ -1,0 +1,33 @@
+[project]
+name = "hnpm-content-pipeline"
+version = "0.1.0"
+description = "Agent pipeline that turns design images and source content into website content."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=0.116.0",
+    "fastapi>=0.141.1",
+    "numpy>=2.0",
+    "pydantic>=2.9",
+    "python-dotenv>=1.2.2",
+    # Local embeddings for semantic deduplication (Code/core/embeddings.py).
+    # Pulls in torch — the one heavy dependency in this project, and the price
+    # of measuring similarity without sending the source material to a second
+    # provider. See Code/Agents/infos_from_content/doc.md.
+    "sentence-transformers>=3.0",
+    "uvicorn[standard]>=0.52.1",
+]
+
+[dependency-groups]
+dev = [
+    "jupyter>=1.1.1",
+    "pytest>=9.1.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["Code/tests"]
+pythonpath = ["."]
+addopts = "-q"
+markers = [
+    "live: hits the Anthropic API and costs money (deselected by default)",
+]

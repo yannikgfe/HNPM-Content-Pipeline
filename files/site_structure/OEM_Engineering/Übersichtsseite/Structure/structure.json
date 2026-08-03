@@ -1,0 +1,65 @@
+[
+  {
+    "page_name": "OEM Engineering overview page",
+    "sections": [
+      {
+        "section_name": "Hero introduction",
+        "section_type": "Hero Banner",
+        "generation_guidance": "Create a concise B2B technical hero for an OEM engineering overview page. Use a short category label, a clear main heading, and one supporting subheadline. Keep the tone precise, confident, and solution-oriented.",
+        "structure": {
+          "eyebrow": "Short category label for OEM partnership or engineering context",
+          "heading": "Main headline introducing precise dosing technology for OEM systems",
+          "subheadline": "One concise supporting line describing the value for OEM devices, systems, or processes"
+        }
+      },
+      {
+        "section_name": "Partner positioning",
+        "section_type": "Text Section",
+        "generation_guidance": "Write an introductory section of approximately 100-140 words. Include one section heading, one or two paragraphs, and one short checklist-style proof or trust element. Focus on positioning the company as a technical partner without using button copy.",
+        "structure": {
+          "heading": "Section heading presenting the company as an OEM integration partner",
+          "body": [
+            {
+              "type": "paragraph"
+            },
+            {
+              "type": "paragraph"
+            },
+            {
+              "type": "checklist"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Core advantages",
+        "section_type": "Benefit Cards",
+        "generation_guidance": "Create 4 compact benefit cards. Each card should have a title of max 5 words and a text of 1 concise sentence. Benefits should cover technical precision, design-in experience, quality validation, and lifecycle support."
+      },
+      {
+        "section_name": "Integration paths",
+        "section_type": "Benefit Cards",
+        "generation_guidance": "Create 2 larger cards describing two distinct integration/application paths. Each card should include a short title and 2-3 sentences of explanatory text. Keep the copy technical, application-focused, and suitable for OEM decision-makers."
+      },
+      {
+        "section_name": "Integration process",
+        "section_type": "Benefit Cards",
+        "generation_guidance": "Create 4 process cards that describe sequential project phases from analysis to series production. Each card should have a short phase title and 1 concise explanatory sentence. Numbering can be handled by design and does not need to be part of the generated text."
+      },
+      {
+        "section_name": "Pump platform cards",
+        "section_type": "Benefit Cards",
+        "generation_guidance": "Start with a section heading and one short introductory sentence above the cards that briefly frames the pump platform categories. Then create 6 cards. Five cards should describe different pump platform categories with a title and 2-3 sentences each. One card should describe a detailed product inquiry or consultation option. Use technical, concise language and avoid promotional button text.",
+        "structure": {
+          "heading": "section heading for the pump platform categories",
+          "intro": "one short introductory sentence above the cards"
+        }
+      },
+      {
+        "section_name": "Service and support resources",
+        "section_type": "Benefit Cards",
+        "generation_guidance": "Create 3 resource cards. Each card should have a short title and 1-2 sentences explaining the resource or support topic. Keep the tone helpful and professional."
+      }
+    ]
+  }
+]

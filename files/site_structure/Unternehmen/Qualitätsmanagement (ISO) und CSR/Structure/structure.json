@@ -1,0 +1,49 @@
+[
+  {
+    "page_name": "Qualitätsmanagement (ISO) und CSR",
+    "sections": [
+      {
+        "section_name": "Hero",
+        "section_type": "Hero Banner",
+        "generation_guidance": "Trust- and risk-reduction-oriented B2B hero copy for a quality management (ISO) and CSR page. Lead with how certified quality and responsible action reduce the customer's risk and reflect the company's standards. Use a concise eyebrow (e.g. 'Qualität & CSR'), a confident heading, and one subheadline naming certified quality management and CSR commitment. Facts over superlatives.",
+        "structure": {
+          "eyebrow": "short label, e.g. 'Qualität & CSR'",
+          "heading": "one-sentence statement on certified quality and responsibility",
+          "subheadline": "brief supporting line naming quality management (ISO) and CSR commitment"
+        }
+      },
+      {
+        "section_name": "Quality And Certifications",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 90-130 words. Quality management and certifications are a central decision criterion in B2B/industry. Start with one short paragraph on the company's quality approach, then a checklist of concrete, verifiable quality and certification signals (e.g. ISO standards, quality management processes, memberships and associations that show connectedness and seriousness). Each checklist item states one concrete evidence point. Factual language, no unsubstantiated promises.",
+        "structure": {
+          "heading": "section heading for quality management and certifications",
+          "body": [
+            {
+              "type": "paragraph"
+            },
+            {
+              "type": "checklist"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Responsibility And Sustainability",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 80-120 words. Address corporate social responsibility, regional roots and support for young talent, relevant for both employer brand and modern customer expectations. Start with one short paragraph, then a compact list of concrete responsibility and sustainability commitments (e.g. regional engagement, apprenticeships / junior talent development, resource-conscious production). Keep each list item concrete and credible; avoid generic sustainability claims.",
+        "structure": {
+          "heading": "section heading for responsibility and sustainability",
+          "body": [
+            {
+              "type": "paragraph"
+            },
+            {
+              "type": "list"
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

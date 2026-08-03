@@ -1,0 +1,17 @@
+[
+  {
+    "page_name": "Aktuelles-Presse",
+    "sections": [
+      {
+        "section_name": "Hero",
+        "section_type": "Hero Banner",
+        "generation_guidance": "Short Introduction for a Press overview page of HNPM",
+        "structure": {
+          "eyebrow": "short brand or category label",
+          "heading": "hero heading",
+          "subheadline": "brief supporting line"
+        }
+      }
+    ]
+  }
+]

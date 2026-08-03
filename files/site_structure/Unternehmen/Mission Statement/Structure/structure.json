@@ -1,0 +1,56 @@
+[
+  {
+    "page_name": "Mission Statement",
+    "sections": [
+      {
+        "section_name": "Hero",
+        "section_type": "Hero Banner",
+        "generation_guidance": "Value- and vision-oriented B2B hero copy for a mission statement ('Leitbild') page. Lead with what the company stands for and where it wants to go, in one confident sentence. Use a concise eyebrow (e.g. 'Leitbild' or 'Mission'), a heading stating the guiding ambition, and one subheadline naming the mission, vision and values focus. Show conviction through concrete purpose, not superlatives.",
+        "structure": {
+          "eyebrow": "short label for the mission statement page, e.g. 'Leitbild'",
+          "heading": "one-sentence statement of what the company stands for and aims to achieve",
+          "subheadline": "brief supporting line naming the mission, vision and values focus"
+        }
+      },
+      {
+        "section_name": "Mission And Vision",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 60-90 words. One section heading and one paragraph stating what the company stands for: vision, mission and the innovation ambition in clear, concrete language (e.g. focus on technology-oriented markets, enabling new applications). Avoid empty phrases; tie the ambition to a concrete market understanding. No bullet points in this section.",
+        "structure": {
+          "heading": "section heading for the company's mission and vision",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Our Values",
+        "section_type": "Cards",
+        "generation_guidance": "3-4 value cards. Add a short section heading and 1 introductory sentence. Each card names one concrete company value as the title (max. 3 words) plus 1 short sentence that links the value credibly to a concrete action or behaviour rather than a slogan. Keep the tone authentic and specific. No buttons or images.",
+        "structure": {
+          "heading": "section heading introducing the company values",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Next Steps",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 45-70 words. A closing orientation section that does not end the page without direction. Use one section heading and one short paragraph naming the relevant next steps for the different target groups in prose: getting in contact, exploring careers / open positions, and discovering the products. Formulate the next steps as text only, without buttons or links.",
+        "structure": {
+          "heading": "section heading for the closing next-steps orientation",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

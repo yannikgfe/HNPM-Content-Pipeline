@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unternehmen – Qualitätsmanagement (ISO) &amp; CSR (Structure Preview)</title>
+  <style>
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap");
+
+:root {
+  --color-ink: #182231;
+  --color-muted: #435063;
+  --color-blue: #00549f;
+  --color-blue-2: #008eff;
+  --color-blue-dark: #004987;
+  --color-card: #f7f7f7;
+  --color-soft-blue: #e7f5ff;
+  --color-border: #e3e8ee;
+  --color-footer: #f5f5f5;
+  --shadow-card: 0 1px 0 rgba(24, 34, 49, 0.04);
+  --radius: 8px;
+  --container: 1290px;
+  --gutter: 32px;
+  --section-y: 128px;
+  --font: "Barlow", "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--color-ink);
+  background: #fff;
+  font-family: var(--font);
+  font-size: 18px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.container {
+  width: min(var(--container), calc(100% - (2 * var(--gutter))));
+  margin-inline: auto;
+}
+
+.eyebrow {
+  margin: 0 0 18px;
+  color: var(--color-blue-2);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+.h1 {
+  margin-bottom: 24px;
+  font-size: clamp(42px, 4vw, 56px);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+
+h2,
+.h2 {
+  margin-bottom: 30px;
+  font-size: clamp(34px, 3vw, 44px);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+
+h3,
+.h3 {
+  margin-bottom: 14px;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+p {
+  margin-bottom: 24px;
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+.lead {
+  max-width: 680px;
+  color: var(--color-ink);
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.btn,
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  border: 0;
+  color: var(--color-blue);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.btn {
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--color-blue), var(--color-blue-2));
+  color: #fff;
+}
+
+.btn::before,
+.text-link::before {
+  content: "→";
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 4px;
+  background: linear-gradient(135deg, var(--color-blue), var(--color-blue-2));
+  color: #fff;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.card-arrow {
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 4px;
+  background: linear-gradient(135deg, var(--color-blue), var(--color-blue-2));
+  color: #fff;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.card-arrow::before {
+  content: "→";
+}
+
+.btn::before {
+  width: auto;
+  height: auto;
+  background: transparent;
+}
+
+.btn--dark {
+  background: var(--color-blue);
+}
+
+.btn--wide {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Header */
+.site-header {
+  position: relative;
+  z-index: 10;
+  background: #fff;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-top {
+  display: flex;
+  min-height: 92px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-top: 14px;
+}
+
+.logo img {
+  width: 156px;
+  height: auto;
+}
+
+.meta-nav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.main-nav {
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.main-nav ul {
+  display: flex;
+  align-items: center;
+  gap: clamp(34px, 4.3vw, 86px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.main-nav a {
+  color: var(--color-ink);
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.main-nav .btn {
+  min-width: 134px;
+  justify-content: center;
+}
+
+/* Hero */
+.hero {
+  min-height: 960px;
+  display: grid;
+  align-items: center;
+  background-image:
+    linear-gradient(90deg, rgba(40, 190, 218, 0.72) 0%, rgba(40, 190, 218, 0.52) 39%, rgba(255, 255, 255, 0.04) 68%),
+    var(--hero-image);
+  background-position: center;
+  background-size: cover;
+}
+
+.hero__content {
+  max-width: 650px;
+  padding-top: 44px;
+}
+
+.hero .eyebrow {
+  color: var(--color-ink);
+}
+
+.hero h1 {
+  font-size: clamp(42px, 3.4vw, 50px);
+}
+
+.hero .lead {
+  margin-bottom: 44px;
+}
+
+/* Sections */
+.section {
+  padding-block: var(--section-y);
+}
+
+.section--tight {
+  padding-block: 88px;
+}
+
+.section__head {
+  max-width: 830px;
+  margin-bottom: 46px;
+}
+
+.section-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.93fr) minmax(0, 1fr);
+  gap: clamp(70px, 9vw, 150px);
+  align-items: center;
+}
+
+.section-grid--top {
+  align-items: start;
+}
+
+.cards {
+  display: grid;
+  gap: 28px;
+}
+
+.cards--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cards--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cards--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.icon-card {
+  min-height: 132px;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  border-radius: var(--radius);
+  background: var(--color-card);
+  color: var(--color-blue);
+  text-align: center;
+}
+
+.icon-card svg,
+.icon-card img {
+  width: 54px;
+  height: 54px;
+  margin-bottom: 16px;
+  object-fit: contain;
+}
+
+.icon-card h3 {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.media-card {
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.media-card__image {
+  position: relative;
+  aspect-ratio: 1.18 / 1;
+  background: var(--color-card);
+}
+
+.media-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-card__image .card-arrow,
+.media-card > .card-arrow {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+}
+
+.media-card__body {
+  min-height: 178px;
+  padding: 24px 20px 28px;
+}
+
+.media-card h3 {
+  margin-bottom: 14px;
+  color: var(--color-ink);
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.media-card p {
+  margin-bottom: 0;
+  color: var(--color-ink);
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.media-card__meta {
+  margin-bottom: 6px;
+  color: var(--color-blue-2);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+  gap: clamp(70px, 9vw, 150px);
+  align-items: center;
+}
+
+.split__media img {
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+.split--reverse .split__media {
+  order: -1;
+}
+
+/* Contact form */
+.contact-panel {
+  padding: 82px 110px;
+  border-radius: var(--radius);
+  background: var(--color-soft-blue);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 32px;
+}
+
+.radio-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  margin: 8px 0 32px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field {
+  width: 100%;
+  min-height: 62px;
+  padding: 11px 16px;
+  border: 1px solid #a7d3f6;
+  border-radius: 3px;
+  background: #fff;
+  color: var(--color-ink);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.field:focus {
+  border-color: var(--color-blue-2);
+  outline: 2px solid rgba(0, 142, 255, 0.16);
+}
+
+textarea.field {
+  min-height: 210px;
+  resize: vertical;
+}
+
+.field--full,
+.upload,
+.checkbox-row,
+.contact-panel .btn {
+  grid-column: 1 / -1;
+}
+
+.upload {
+  display: grid;
+  min-height: 64px;
+  place-items: center;
+  border: 1px dashed #9dcdf5;
+  background: #fff;
+  color: var(--color-muted);
+  font-size: 15px;
+}
+
+.checkbox-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin: 22px 0 32px;
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 128px;
+  padding: 72px 0 28px;
+  background: var(--color-footer);
+}
+
+.footer-logo img {
+  width: 156px;
+  margin-bottom: 26px;
+}
+
+.footer-claim {
+  margin-bottom: 60px;
+  color: var(--color-ink);
+  font-size: 24px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  gap: 70px;
+}
+
+.footer-title {
+  margin-bottom: 24px;
+  color: var(--color-blue-2);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.site-footer p,
+.site-footer li,
+.site-footer a {
+  color: var(--color-ink);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.site-footer ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-bottom {
+  margin-top: 72px;
+  padding-top: 22px;
+  border-top: 1px solid #e1e1e1;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+/* Floating quick contact */
+.floating-contact {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  z-index: 20;
+  overflow: hidden;
+  border-radius: 4px 0 0 4px;
+}
+
+.floating-contact a {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(135deg, var(--color-blue), var(--color-blue-2));
+  color: #fff;
+}
+
+@media (max-width: 1100px) {
+  :root {
+    --gutter: 24px;
+    --section-y: 92px;
+  }
+
+  .header-top {
+    min-height: 76px;
+  }
+
+  .main-nav {
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+
+  .main-nav ul {
+    gap: 28px;
+  }
+
+  .hero {
+    min-height: 720px;
+  }
+
+  .section-grid,
+  .split {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .cards--3,
+  .cards--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-panel {
+    padding: 56px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    font-size: 16px;
+  }
+
+  .meta-nav,
+  .main-nav .btn {
+    display: none;
+  }
+
+  .main-nav ul {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 16px 22px;
+    padding-bottom: 18px;
+  }
+
+  .main-nav a {
+    font-size: 16px;
+  }
+
+  .hero {
+    min-height: 620px;
+    background-position: 58% center;
+  }
+
+  .lead {
+    font-size: 21px;
+  }
+
+  .cards--2,
+  .cards--3,
+  .cards--4,
+  .form-row,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-panel {
+    padding: 34px 22px;
+  }
+
+  .floating-contact {
+    display: none;
+  }
+}
+
+/* --- Additions harmonised with the design system (list / checklist / FAQ) --- */
+.rich-text {
+  max-width: 830px;
+}
+
+.rich-text ul {
+  margin: 0 0 24px;
+  padding-left: 22px;
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+.rich-text li {
+  margin-bottom: 10px;
+}
+
+.checklist {
+  max-width: 830px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 16px;
+}
+
+.checklist li {
+  position: relative;
+  padding-left: 44px;
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.checklist li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 4px;
+  background: linear-gradient(135deg, var(--color-blue), var(--color-blue-2));
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.checklist li strong {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.faq {
+  max-width: 900px;
+  display: grid;
+  gap: 16px;
+}
+
+.faq details {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  padding: 8px 24px;
+}
+
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 0;
+  color: var(--color-ink);
+  font-size: 20px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  color: var(--color-blue-2);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.faq details[open] summary::after {
+  content: "–";
+}
+
+.faq details p {
+  margin: 0 0 18px;
+  color: var(--color-muted);
+}
+
+.card-text-only .media-card__body {
+  min-height: 0;
+}
+
+.stat-number {
+  color: var(--color-blue);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.05;
+}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <a class="logo" href="#" aria-label="HNPM">
+          <svg width="156" height="78" viewBox="0 0 156 78" role="img" aria-label="HNPM Logo">
+            <rect width="156" height="78" fill="#fff"/>
+            <rect x="0" y="0" width="156" height="18" fill="#00549f"/>
+            <text x="0" y="56" fill="#00549f" font-family="Arial, sans-serif" font-size="42" font-weight="700">HNPM</text>
+            <text x="2" y="74" fill="#00549f" font-family="Arial, sans-serif" font-size="14" font-weight="700">HNP Mikrosysteme</text>
+          </svg>
+        </a>
+        <nav class="meta-nav" aria-label="Meta navigation">
+          <a href="#">Deutschland | DE</a>
+          <a href="#">Suche</a>
+        </nav>
+      </div>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#">Anwendungen</a></li>
+          <li><a href="#">Produkte &amp; Technologien</a></li>
+          <li><a href="#">OEM &amp; Engineering</a></li>
+          <li><a href="#">Service &amp; Support</a></li>
+          <li><a href="#" aria-current="page">Unternehmen</a></li>
+        </ul>
+        <a class="btn btn--dark" href="#contact">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1 · Hero Banner · Hero -->
+    <section class="hero" style="--hero-image: linear-gradient(120deg, #d8f3fb 0%, #f8fbff 44%, #cfd6dc 100%);">
+      <div class="container">
+        <div class="hero__content">
+          <p class="eyebrow">[Eyebrow · kurzes Label, z. B. „Qualität &amp; CSR“]</p>
+          <h1>[Heading · Kernaussage in einem Satz zu zertifizierter Qualität und Verantwortung]</h1>
+          <p class="lead">[Subheadline · unterstützender Satz zu Qualitätsmanagement (ISO) und CSR-Engagement]</p>
+          <a class="btn" href="#contact">Kontakt aufnehmen</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 · Text Section · Quality And Certifications -->
+    <section class="section">
+      <div class="container rich-text">
+        <p class="eyebrow">Qualität</p>
+        <h2>[Heading · Qualität &amp; Zertifizierungen]</h2>
+        <p>[Absatz 1 · Kurzer Absatz zum Qualitätsanspruch des Unternehmens. Ca. 90–130 Wörter gesamt mit Checkliste.]</p>
+        <ul class="checklist">
+          <li><strong>[Nachweis 1]</strong> – [konkretes, prüfbares Qualitäts-/Zertifizierungssignal (z. B. ISO-Norm) · Platzhalter]</li>
+          <li><strong>[Nachweis 2]</strong> – [konkretes, prüfbares Qualitäts-/Zertifizierungssignal · Platzhalter]</li>
+          <li><strong>[Nachweis 3]</strong> – [konkretes, prüfbares Qualitäts-/Zertifizierungssignal · Platzhalter]</li>
+          <li><strong>[Nachweis 4]</strong> – [konkretes, prüfbares Qualitäts-/Zertifizierungssignal · Platzhalter]</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 3 · Text Section · Responsibility And Sustainability -->
+    <section class="section section--tight">
+      <div class="container rich-text">
+        <p class="eyebrow">Verantwortung</p>
+        <h2>[Heading · Verantwortung &amp; Nachhaltigkeit (CSR)]</h2>
+        <p>[Absatz 1 · Kurzer Absatz zu gesellschaftlicher Verantwortung (CSR), regionaler Verwurzelung und Nachwuchsförderung. Ca. 80–120 Wörter gesamt mit Liste.]</p>
+        <ul>
+          <li>[Verpflichtung/Engagement 1 · konkret und glaubwürdig · Platzhalter]</li>
+          <li>[Verpflichtung/Engagement 2 · konkret und glaubwürdig · Platzhalter]</li>
+          <li>[Verpflichtung/Engagement 3 · konkret und glaubwürdig · Platzhalter]</li>
+          <li>[Verpflichtung/Engagement 4 · konkret und glaubwürdig · Platzhalter]</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <aside class="floating-contact" aria-label="Schnellkontakt">
+    <a href="#contact" aria-label="Kontakt">◎</a>
+    <a href="mailto:info@example.com" aria-label="E-Mail">✉</a>
+  </aside>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <a class="footer-logo" href="#" aria-label="HNPM">
+        <svg width="156" height="78" viewBox="0 0 156 78" role="img" aria-label="HNPM Logo">
+          <rect width="156" height="78" fill="#f5f5f5"/>
+          <rect x="0" y="0" width="156" height="18" fill="#00549f"/>
+          <text x="0" y="56" fill="#00549f" font-family="Arial, sans-serif" font-size="42" font-weight="700">HNPM</text>
+          <text x="2" y="74" fill="#00549f" font-family="Arial, sans-serif" font-size="14" font-weight="700">HNP Mikrosysteme</text>
+        </svg>
+      </a>
+      <p class="footer-claim">Präzise Mikrofluidik – vom ersten Entwurf bis zur validierten Serie.</p>
+
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">Kontakt</div>
+          <p>HNP Mikrosysteme GmbH<br>Bleicherufer 25<br>19053 Schwerin</p>
+        </div>
+        <div>
+          <div class="footer-title">Anwendungen</div>
+          <ul>
+            <li><a href="#">Übersicht</a></li>
+            <li><a href="#">Branchen</a></li>
+            <li><a href="#">Anwendungsbeispiele</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">Rechtliches</div>
+          <ul>
+            <li><a href="#">Impressum</a></li>
+            <li><a href="#">Datenschutz</a></li>
+            <li><a href="#">Sitemap</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">Folgen</div>
+          <ul>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">XING</a></li>
+            <li><a href="#">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">Copyright 2026 HNP Mikrosysteme GmbH | Alle Rechte vorbehalten</div>
+    </div>
+  </footer>
+</body>
+</html>

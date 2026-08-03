@@ -1,0 +1,32 @@
+[
+  {
+    "element_name": "Applications Overview Page Level 1",
+    "sections": [
+      {
+        "section_name": "Hero",
+        "section_type": "Hero Banner",
+        "generation_guidance": "Concise technical B2B hero copy for an overview page. Use a short category eyebrow, a clear main heading, and one supporting subheadline sentence that introduces the page topic and target use cases without mentioning the background image.",
+        "structure": {
+          "eyebrow": "short category label",
+          "heading": "main overview page heading",
+          "subheadline": "brief supporting line explaining the page relevance"
+        }
+      },
+      {
+        "section_name": "Key Benefits",
+        "section_type": "Benefit Cards",
+        "generation_guidance": "4 compact benefit cards positioned near the hero. Each card should have a short title of max. 4 words and 1-2 concise sentences focused on technical value, reliability, flexibility, or lifecycle support. No separate section heading is required."
+      },
+      {
+        "section_name": "Application Area Overview",
+        "section_type": "Benefit Cards",
+        "generation_guidance": "Overview section with one section heading, one short introductory paragraph, and 4 cards. Each card should include a concise title, 1-2 sentences of explanatory text, and optionally a short bullet list of 2-4 example use cases or subtopics. Ignore images, icons, and buttons."
+      },
+      {
+        "section_name": "FAQ",
+        "section_type": "FAQ",
+        "generation_guidance": "5 questions. Answers should be 2-3 concise sentences each, written in a practical technical support tone. Cover suitability, setup or selection criteria, integration, and typical decision factors for the overview topic."
+      }
+    ]
+  }
+]

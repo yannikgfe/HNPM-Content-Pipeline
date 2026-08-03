@@ -1,0 +1,126 @@
+[
+  {
+    "page_name": "Grundlagen-Seite",
+    "page_purpose": "Explains the functional principle / technical fundamentals of a product or technology. Goal is understanding and trust, not selling. Leads the reader from a plain-language mental model to a step-by-step explanation of the mechanism, then to the resulting product benefits and technical depth.",
+    "sections": [
+      {
+        "section_name": "Hero",
+        "section_type": "Hero Banner",
+        "generation_guidance": "Concise, precise technical B2B hero copy for a fundamentals/functional-principle page. The eyebrow is a short category label (e.g. the technology or product family). The heading names the principle in one clear line (e.g. 'Functional principle of ...'). The subheadline is one compact sentence stating the core value the principle delivers. Confident and factual, not promotional.",
+        "structure": {
+          "eyebrow": "short category or technology label above the heading",
+          "heading": "main heading naming the functional principle",
+          "subheadline": "one supporting sentence stating the core benefit the principle enables"
+        }
+      },
+      {
+        "section_name": "Principle In One Sentence",
+        "section_type": "Text Section",
+        "generation_guidance": "The mental model for every reader, including non-experts. Approx. 40-70 words. One short heading and one compact paragraph that answers 'How does this work in essence?' from the known to the unknown (start from purpose or a familiar analogy, then name the core mechanism). No jargon without immediate context.",
+        "structure": {
+          "heading": "short heading introducing the core idea",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Components And Interaction",
+        "section_type": "Cards",
+        "generation_guidance": "Introduce the central components of the mechanism and the role each one plays. Include a short section heading and one brief intro sentence above the cards. Generate 3-4 cards, one per core component. Each card has a specific component title and 1-2 concise sentences describing its function and how it interacts with the others. Consistent component naming that is reused in later sections. No image references, buttons, or links.",
+        "structure": {
+          "heading": "section heading for the setup / components",
+          "intro": "one short sentence introducing the components",
+          "cards": [
+            {
+              "title": "component name",
+              "text": "1-2 sentences on the component's function and interaction"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Step By Step Operation",
+        "section_type": "Text Section",
+        "generation_guidance": "The core of the page: the working principle broken into an ordered cause-and-effect chain. One section heading and one ordered list of 3-6 short steps. Each list item is one sentence describing one stage of operation, in sequence, making cause and effect explicit and ending with the resulting output/behaviour. Reuse the component names from the previous section. Keep steps distinct and free of overlap.",
+        "structure": {
+          "heading": "section heading for the step-by-step operation",
+          "body": [
+            {
+              "type": "list",
+              "ordered": true,
+              "item_count": "3-6",
+              "item_guidance": "one concise sentence per operational step, in sequence"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Benefits From The Principle",
+        "section_type": "Cards",
+        "generation_guidance": "Product properties and advantages derived directly from the principle (cause -> effect). Include a short section heading above the cards. Generate 3 cards. Each card has a concise benefit title and 1-2 sentences that tie the benefit back to a specific aspect of the mechanism (e.g. 'offset axes -> changing chamber volume -> low-pulsation flow'). Factual and technically substantiated, not marketing superlatives. No buttons or images.",
+        "structure": {
+          "heading": "section heading for the benefits",
+          "cards": [
+            {
+              "title": "benefit title",
+              "text": "1-2 sentences linking the benefit to the underlying mechanism"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Technical Deep Dive",
+        "section_type": "Text Section",
+        "generation_guidance": "Technical depth for engineers and developers, kept separate from the core statement above. One section heading, one short paragraph of context (approx. 60-100 words), followed by an unordered list of key technical parameters, characteristic figures, ratios, or limits relevant to the principle. Precise and expert in tone; include only figures that support a real statement.",
+        "structure": {
+          "heading": "section heading for the technical details",
+          "body": [
+            {
+              "type": "paragraph"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "item_count": "3-6",
+              "item_guidance": "one key parameter, characteristic value, ratio, or limit per item"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Suitability And Boundaries",
+        "section_type": "Text Section",
+        "generation_guidance": "Helps the reader judge where the principle fits and where it does not. One section heading, one short framing paragraph, and one checklist of conditions under which this principle is well suited. Optionally mention relevant variants or the delimitation from adjacent principles inside the paragraph. Objective and honest about boundaries.",
+        "structure": {
+          "heading": "section heading for suitability and boundaries",
+          "body": [
+            {
+              "type": "paragraph"
+            },
+            {
+              "type": "checklist",
+              "item_count": "3-5",
+              "item_guidance": "one condition/use case for which the principle is well suited"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "FAQ",
+        "section_type": "FAQ",
+        "generation_guidance": "3-5 recurring questions a technical reader would ask about the functional principle, each answered in 1-3 concise sentences of natural language. Cover typical points of confusion (e.g. difference from related principles, limits, why a property arises). Phrase questions the way users actually search, so the section also serves SEO/GEO. No links or buttons in the answers.",
+        "structure": {
+          "items": [
+            {
+              "question": "a natural-language question about the functional principle",
+              "answer": "1-3 sentence factual answer"
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

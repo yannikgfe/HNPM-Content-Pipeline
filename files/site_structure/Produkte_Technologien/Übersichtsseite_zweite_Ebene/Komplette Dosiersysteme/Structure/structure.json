@@ -1,0 +1,50 @@
+[
+  {
+    "element_name": "product_overview_second_level_page",
+    "sections": [
+      {
+        "section_name": "hero_intro",
+        "section_type": "Hero Banner",
+        "generation_guidance": "Create concise product-category hero copy. Eyebrow should be a short category label, heading should be clear and specific, and subheadline should be 1-2 informative sentences. Do not include navigation, button, image, or footer text.",
+        "structure": {
+          "eyebrow": "short category label above the heading",
+          "heading": "main page heading naming the product category",
+          "subheadline": "brief supporting description explaining the offer and selection criteria"
+        }
+      },
+      {
+        "section_name": "top_benefit_summary",
+        "section_type": "Benefit Cards",
+        "generation_guidance": "Create 3 compact benefit cards beneath the hero. Each card should have one short title, maximum 4 words, and one concise explanatory sentence. Ignore icons and any visual styling."
+      },
+      {
+        "section_name": "product_series_overview",
+        "section_type": "Benefit Cards",
+        "generation_guidance": "Create a section heading followed by a grid of product-series cards. Use 5 product cards plus 1 inquiry-oriented information card. Each card should contain a title and short descriptive text of 1-3 sentences. Do not include images or button labels."
+      },
+      {
+        "section_name": "technical_background_intro",
+        "section_type": "Text Section",
+        "generation_guidance": "Create a technical explanation section with an eyebrow-style category label, a clear section heading, and approximately 80-120 words of explanatory body text in one paragraph. Keep the tone precise and educational.",
+        "structure": {
+          "heading": "technical section heading",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "technical_detail_cards",
+        "section_type": "Benefit Cards",
+        "generation_guidance": "Create 2 explanatory technical cards below the technical text section. Each card should have a title and 2-4 sentences of explanatory text. Omit image descriptions and button labels."
+      },
+      {
+        "section_name": "related_content_teasers",
+        "section_type": "Benefit Cards",
+        "generation_guidance": "Create a short related-content section with a section heading and 2 teaser cards. Each teaser card should contain a title and 1-2 sentences of supporting text. Exclude images and button labels."
+      }
+    ]
+  }
+]

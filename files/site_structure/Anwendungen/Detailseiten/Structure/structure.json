@@ -1,0 +1,106 @@
+[
+  {
+    "page_name": "Anwendungen Detailseite",
+    "sections": [
+      {
+        "section_name": "Hero",
+        "section_type": "Hero Banner",
+        "generation_guidance": "Short technical B2B hero copy for an application detail page. Use a concise eyebrow, a clear solution-focused heading, and a subheadline of 1 sentence describing the application relevance and measurable outcome.",
+        "structure": {
+          "eyebrow": "short application category label",
+          "heading": "main application or solution heading",
+          "subheadline": "brief explanation of the solution benefit in this application context"
+        }
+      },
+      {
+        "section_name": "Application Description",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 100-140 words. Use a factual, expert tone. Structure as two paragraphs explaining the application area, the technical challenge, and why reliable fluid handling matters.",
+        "structure": {
+          "heading": "section heading introducing the application description",
+          "body": [
+            {
+              "type": "paragraph"
+            },
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Fluidic Requirements",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 120-160 words. Start with a short explanatory paragraph, followed by a compact list of technical requirements, and close with a brief paragraph connecting these requirements to dependable analysis results.",
+        "structure": {
+          "heading": "question-style heading about requirements for the fluidic system",
+          "body": [
+            {
+              "type": "paragraph"
+            },
+            {
+              "type": "list"
+            },
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Fluidic Implementation",
+        "section_type": "Text Section",
+        "generation_guidance": "Short overview section. Use one heading and a checklist-style product or component overview. Each checklist item should name a relevant functional component or capability in concise technical language.",
+        "structure": {
+          "heading": "question-style heading about how fluidics are implemented in the device",
+          "body": [
+            {
+              "type": "checklist"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Solution Benefits",
+        "section_type": "Benefit Cards",
+        "generation_guidance": "5 benefit cards. Add a short section heading and 1 introductory sentence. Each card should have a title of max. 4 words and supporting text of 1 short sentence focused on measurable technical value such as precision, gentle media transport, integration, efficiency, or durability."
+      },
+      {
+        "section_name": "Partner Or Manufacturer Overview",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 40-70 words. Use a short heading and one paragraph introducing relevant partners, manufacturers, or compatible solution providers. Do not describe logos or carousel controls.",
+        "structure": {
+          "heading": "short headline for partner or manufacturer context",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Functional Explanation",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 80-120 words. Explain the operating principle in accessible technical language. Keep the copy educational and focused on the process flow without referencing the image directly.",
+        "structure": {
+          "heading": "question-style heading explaining how the technology works",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "FAQ",
+        "section_type": "FAQ",
+        "generation_guidance": "5-6 questions. Answers should be 2-3 concise sentences each. Cover product suitability, media compatibility, device integration, measurement impact, selection criteria, and application-specific configuration."
+      },
+      {
+        "section_name": "Related Application Examples",
+        "section_type": "Benefit Cards",
+        "generation_guidance": "3 cards. Add a section heading and 1 short introductory paragraph. Each card should include a concise application title and 1-2 sentences describing the related use case. Ignore card images and buttons."
+      }
+    ]
+  }
+]

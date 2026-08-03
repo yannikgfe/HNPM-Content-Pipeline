@@ -1,0 +1,30 @@
+[
+  {
+    "page_name": "Übersichtsseite",
+    "sections": [
+      {
+        "section_name": "Hero",
+        "section_type": "Hero Banner",
+        "generation_guidance": "Concise B2B hero copy for the company (Unternehmen) landing/overview page. Use a short category eyebrow (e.g. 'Unternehmen'), a clear main heading positioning the company, and one supporting subheadline. Confident and factual, not promotional.",
+        "structure": {
+          "eyebrow": "short category label, e.g. 'Unternehmen'",
+          "heading": "main heading positioning the company",
+          "subheadline": "brief supporting line on who the company is and its focus"
+        }
+      },
+      {
+        "section_name": "Company Introduction",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 70-110 words. One section heading and one concise paragraph introducing the company and orienting the reader to the Unternehmen area (company profile & history, mission statement, quality & CSR, careers, locations, news). Factual, trustworthy tone; no bullet points.",
+        "structure": {
+          "heading": "section heading introducing the company overview",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

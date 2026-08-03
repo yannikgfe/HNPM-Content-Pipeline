@@ -1,0 +1,76 @@
+[
+  {
+    "page_name": "Startseite",
+    "sections": [
+      {
+        "section_name": "Hero",
+        "section_type": "Hero Banner",
+        "generation_guidance": "Concise technical B2B homepage hero copy. Use a short brand or category eyebrow, a clear main heading, and one supporting subheadline. Keep the copy brief, confident, and solution-oriented.",
+        "structure": {
+          "eyebrow": "short brand or category label",
+          "heading": "main homepage hero heading",
+          "subheadline": "brief supporting line explaining the core value proposition"
+        }
+      },
+      {
+        "section_name": "Applications And Markets Introduction",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 70-100 words. Use one section heading and one concise paragraph introducing the application and market overview. Keep the tone factual and technical.",
+        "structure": {
+          "heading": "section heading introducing application areas and markets",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Application Market Cards",
+        "section_type": "Cards",
+        "generation_guidance": "4 compact cards. Each card should contain a short title and 1 brief sentence. The cards should represent high-level application or market categories without buttons or image references."
+      },
+      {
+        "section_name": "Product Solution Cards",
+        "section_type": "Cards",
+        "generation_guidance": "3 product or solution cards. Include a section heading above the cards. Each card should have a concise title and 1-2 short sentences describing the solution category. Ignore product images and links."
+      },
+      {
+        "section_name": "Engineering Services Overview",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 45-70 words. Use one section heading and one paragraph describing an engineering or customization service area. Keep it technical, precise, and outcome-focused.",
+        "structure": {
+          "heading": "section heading for engineering or customization services",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Service And Support Cards",
+        "section_type": "Cards",
+        "generation_guidance": "3 support-related cards. Include a section heading above the cards. Each card should use a short title and 1-2 sentences explaining the support resource or service. Ignore buttons, images, and downloads."
+      },
+      {
+        "section_name": "Company Overview",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 45-70 words. Use one section heading and one paragraph introducing the company profile. Keep the tone trustworthy, concise, and professional.",
+        "structure": {
+          "heading": "section heading for the company overview",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "News And Events Cards",
+        "section_type": "Benefit Cards",
+        "generation_guidance": "3 news or event cards. Include a section heading above the cards. Each card should contain a compact category or date label, a short title, and a brief teaser text. Ignore images and buttons."
+      }
+    ]
+  }
+]

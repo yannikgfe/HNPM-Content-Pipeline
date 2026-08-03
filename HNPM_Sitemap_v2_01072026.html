@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HNPM – Sitemap-Entwurf (Präsentation)</title>
+<style>
+:root {
+  --c-primary:        #005187;
+  --c-primary-hover:  #002c4a;
+  --c-primary-soft:   #e7eef4;
+  --c-accent:         #ffd40c;
+  --c-accent-soft:    #fff6c4;
+  --c-text:           #4a4a4a;
+  --c-text-strong:    #1f1f1f;
+  --c-text-muted:     #8a8a8a;
+  --c-border:         #e8e8e8;
+  --c-border-soft:    #f0f0f0;
+  --c-bg:             #ffffff;
+  --c-bg-soft:        #fafafa;
+  --c-bg-page:        #f5f5f5;
+  --f-sans: "PT Sans", Helvetica, Arial, sans-serif;
+  --f-mono: ui-monospace, Menlo, Monaco, Consolas, monospace;
+  --fs-xs:   0.75rem;
+  --fs-sm:   0.875rem;
+  --fs-base: 1rem;
+  --fs-md:   1.125rem;
+  --fs-lg:   1.25rem;
+  --fs-xl:   1.5rem;
+  --fs-2xl:  2rem;
+  --fs-3xl:  2.5rem;
+  --fw-r: 400;
+  --fw-b: 700;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+  --r-0: 0; --r-1: 2px; --r-pill: 999px;
+  --nav-h: 64px; --container: 1280px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--f-sans); font-size: var(--fs-base); line-height: 1.55;
+  color: var(--c-text); background: var(--c-bg-page); -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: var(--f-sans); color: var(--c-text-strong); font-weight: var(--fw-b); line-height: 1.2; margin: 0 0 var(--sp-3); }
+h1 { font-size: var(--fs-3xl); letter-spacing: -.5px; }
+h2 { font-size: var(--fs-2xl); letter-spacing: -.3px; }
+h3 { font-size: var(--fs-lg); }
+h4 { font-size: var(--fs-base); }
+p  { margin: 0 0 var(--sp-3); }
+a  { color: var(--c-primary); text-decoration: none; }
+a:hover { color: var(--c-primary-hover); }
+small { font-size: var(--fs-sm); color: var(--c-text-muted); }
+
+.topbar { position: sticky; top: 0; z-index: 50; height: var(--nav-h); background: var(--c-bg); border-bottom: 1px solid var(--c-border); display: flex; align-items: center; padding: 0 var(--sp-6); }
+.topbar__logo { display: flex; flex-direction: column; font-weight: var(--fw-b); color: var(--c-primary); font-size: 1.1rem; letter-spacing: 1px; line-height: 1; }
+.topbar__logo small { color: var(--c-text-muted); font-weight: var(--fw-r); font-size: var(--fs-xs); letter-spacing: 0; margin-top: 4px; }
+.topbar__spacer { flex: 1; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 18px; font: inherit; font-size: var(--fs-sm); background: transparent; border: 1px solid var(--c-primary); color: var(--c-primary); border-radius: var(--r-0); cursor: pointer; transition: background .12s ease, color .12s ease; margin-left: var(--sp-5); }
+.btn:hover { background: var(--c-primary); color: #fff; }
+
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); font-weight: var(--fw-b); text-transform: uppercase; letter-spacing: .6px; padding: 3px 10px; border-radius: var(--r-pill); white-space: nowrap; }
+.badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; }
+.badge--content { background: var(--c-primary-soft); color: var(--c-primary); }
+.badge--content::before { background: var(--c-primary); }
+.badge--facts { background: var(--c-accent-soft); color: #6b5500; }
+.badge--facts::before { background: var(--c-accent); }
+
+.view { max-width: var(--container); margin: 0 auto; padding: var(--sp-7) var(--sp-6); }
+.intro { margin-bottom: var(--sp-7); max-width: 760px; }
+.intro h1 { margin-bottom: var(--sp-3); }
+.intro p { color: var(--c-text); font-size: var(--fs-md); }
+.intro p:last-child { margin-bottom: 0; }
+.intro__note { margin-top: var(--sp-5); padding: var(--sp-3) var(--sp-4); background: var(--c-bg); border-left: 3px solid var(--c-accent); font-size: var(--fs-sm); color: var(--c-text); }
+
+.tree { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--sp-4); }
+.tree__col { background: var(--c-bg); border: 1px solid var(--c-border); padding: var(--sp-5); }
+.tree__col--wide { grid-column: 1 / -1; }
+.tree__col-head { font-size: var(--fs-xs); font-weight: var(--fw-b); color: var(--c-text-muted); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: var(--sp-3); padding-bottom: var(--sp-2); border-bottom: 1px solid var(--c-border-soft); }
+.tree__list { list-style: none; margin: 0; padding: 0; }
+.tree__list .tree__list { margin-left: var(--sp-4); border-left: 1px solid var(--c-border-soft); padding-left: var(--sp-3); margin-top: 2px; margin-bottom: 2px; }
+.tree__node { display: flex; align-items: center; gap: var(--sp-3); padding: 4px 6px; cursor: pointer; color: var(--c-text); font-size: var(--fs-sm); border-radius: 2px; transition: background .1s ease, color .1s ease; }
+.tree__node:hover { background: var(--c-primary-soft); color: var(--c-primary); }
+.tree__node--lvl1 { font-weight: var(--fw-b); color: var(--c-text-strong); }
+.tree__node-label { flex: 1; }
+
+.detail { max-width: var(--container); margin: 0 auto; padding: var(--sp-6); display: grid; grid-template-columns: 260px 1fr; gap: var(--sp-6); }
+@media (max-width: 900px) { .detail { grid-template-columns: 1fr; } .side { position: static !important; max-height: none !important; } }
+.side { background: var(--c-bg); border: 1px solid var(--c-border); padding: var(--sp-4); align-self: start; position: sticky; top: calc(var(--nav-h) + 16px); max-height: calc(100vh - var(--nav-h) - 32px); overflow: auto; }
+.side__title { font-size: var(--fs-xs); font-weight: var(--fw-b); color: var(--c-text-muted); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: var(--sp-3); }
+.acc { list-style: none; padding: 0; margin: 0; }
+.acc__item { border-bottom: 1px solid var(--c-border-soft); }
+.acc__item:last-child { border-bottom: 0; }
+.acc__head { display: flex; align-items: center; justify-content: space-between; padding: 10px 4px; color: var(--c-text-strong); font-weight: var(--fw-b); font-size: var(--fs-sm); }
+.acc__head-label { flex: 1; cursor: pointer; transition: color .1s ease; }
+.acc__head-label:hover { color: var(--c-primary); }
+.acc__head-label.is-current { color: var(--c-primary); }
+.acc__caret { color: var(--c-text-muted); font-size: 12px; transition: transform .15s ease, color .1s ease; display: inline-block; cursor: pointer; padding: 4px 10px; margin-right: -8px; }
+.acc__caret:hover { color: var(--c-primary); }
+.acc__item.is-open > .acc__head .acc__caret { transform: rotate(90deg); color: var(--c-primary); }
+.acc__body { display: none; padding: 0 0 var(--sp-2) var(--sp-3); }
+.acc__item.is-open > .acc__body { display: block; }
+.acc__leaf { display: block; padding: 6px 8px; font-size: var(--fs-sm); color: var(--c-text); cursor: pointer; border-left: 2px solid transparent; }
+.acc__leaf:hover { color: var(--c-primary); }
+.acc__leaf.is-current { color: var(--c-primary); border-left-color: var(--c-primary); background: var(--c-primary-soft); font-weight: var(--fw-b); }
+.acc__sub { margin-left: var(--sp-3); margin-top: 2px; margin-bottom: 4px; }
+.acc__sub > .acc__head { padding: 6px 4px; font-weight: var(--fw-r); font-size: var(--fs-sm); }
+.acc__sub.is-open > .acc__head { font-weight: var(--fw-b); }
+
+.main { background: var(--c-bg); border: 1px solid var(--c-border); padding: var(--sp-7); }
+.breadcrumb { font-size: var(--fs-sm); color: var(--c-text-muted); margin-bottom: var(--sp-5); }
+.breadcrumb a { color: var(--c-text-muted); }
+.breadcrumb a:hover { color: var(--c-primary); }
+.breadcrumb__sep { margin: 0 8px; color: var(--c-border); }
+.breadcrumb__current { color: var(--c-text-strong); }
+.page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--sp-4); padding-bottom: var(--sp-4); border-bottom: 1px solid var(--c-border-soft); margin-bottom: var(--sp-5); flex-wrap: wrap; }
+.page-head h1 { margin: 0 0 var(--sp-3); }
+.page-head__meta { text-align: right; }
+.page-head__url { display: inline-block; font-family: var(--f-mono); font-size: var(--fs-xs); color: var(--c-text-muted); background: var(--c-bg-soft); padding: 4px 10px; border-radius: var(--r-pill); }
+.summary { padding: var(--sp-4) var(--sp-5); background: var(--c-bg-soft); border-left: 3px solid var(--c-primary); margin-bottom: var(--sp-7); }
+.summary__label { display: block; font-size: var(--fs-xs); font-weight: var(--fw-b); color: var(--c-primary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: var(--sp-2); }
+.summary p { margin: 0; color: var(--c-text); }
+.summary__note { margin-top: var(--sp-3); font-size: var(--fs-sm); color: #6b5500; background: var(--c-accent-soft); border-left: 3px solid var(--c-accent); padding: 6px 10px; }
+.section-title { font-size: var(--fs-xs); font-weight: var(--fw-b); color: var(--c-text-muted); text-transform: uppercase; letter-spacing: 1.2px; margin: var(--sp-7) 0 var(--sp-4); padding-bottom: var(--sp-2); border-bottom: 1px solid var(--c-border-soft); }
+.section-title:first-child { margin-top: 0; }
+
+.bp { display: flex; flex-direction: column; padding: var(--sp-4) var(--sp-5); border: 1px solid var(--c-border); border-left-width: 3px; margin-bottom: var(--sp-3); background: var(--c-bg); }
+.bp--reco { border-left-color: var(--c-border); }
+.bp--geo  { border-left-color: var(--c-primary); }
+.badge--reco { background: var(--c-bg-soft); color: var(--c-text-muted); border: 1px solid var(--c-border); }
+.badge--reco::before { display: none; }
+.badge--geo { background: var(--c-primary); color: #fff; }
+.badge--geo::before { background: #fff; }
+.bp__head { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-2); }
+.bp__title { font-size: var(--fs-base); font-weight: var(--fw-b); color: var(--c-text-strong); margin: 0; }
+.bp__notes { margin: 0; color: var(--c-text); font-size: var(--fs-sm); line-height: 1.55; }
+.personas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--sp-3); }
+.persona { font-size: var(--fs-xs); padding: 3px 10px; background: var(--c-bg-soft); border: 1px solid var(--c-border); color: var(--c-text); border-radius: var(--r-pill); }
+.bp__links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--sp-3); }
+.bp__link { display: inline-flex; align-items: center; font-size: var(--fs-sm); color: var(--c-primary); background: var(--c-primary-soft); padding: 3px 12px; border-radius: var(--r-pill); cursor: pointer; text-decoration: none; transition: background .12s, color .12s; }
+.bp__link::before { content: '→'; margin-right: 6px; opacity: .6; }
+.bp__link:hover { background: var(--c-primary); color: #fff; text-decoration: none; }
+.bp__link:hover::before { opacity: 1; }
+
+.footer { background: var(--c-bg); border-top: 1px solid var(--c-border); padding: var(--sp-7) var(--sp-6); margin-top: var(--sp-7); }
+.footer__inner { max-width: var(--container); margin: 0 auto; }
+.footer__col h4 { font-size: var(--fs-xs); font-weight: var(--fw-b); color: var(--c-text-muted); text-transform: uppercase; letter-spacing: 1.2px; margin: 0 0 var(--sp-3); }
+.footer__col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+.footer__col li { margin: 0; }
+.footer__col a { color: var(--c-text); font-size: var(--fs-sm); }
+.footer__col a:hover { color: var(--c-primary); }
+.footer__bottom { max-width: var(--container); margin: var(--sp-6) auto 0; padding-top: var(--sp-3); border-top: 1px solid var(--c-border-soft); display: flex; justify-content: space-between; flex-wrap: wrap; font-size: var(--fs-xs); color: var(--c-text-muted); }
+
+.is-hidden { display: none !important; }
+
+.cta-section { margin-bottom: var(--sp-7); }
+.cta-strip { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+.cta-tag { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); font-weight: var(--fw-b); padding: 6px 16px; border-radius: var(--r-0); white-space: nowrap; cursor: default; letter-spacing: .2px; }
+.cta-tag::before { content: '→'; opacity: .7; }
+.tree__cta-dots { display: flex; gap: 3px; align-items: center; flex-shrink: 0; }
+.tree__cta-dot { position: relative; width: 7px; height: 7px; border-radius: 50%; }
+.tree__cta-dot::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--c-text-strong);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 4px 8px;
+  border-radius: 3px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .12s ease;
+  z-index: 100;
+}
+.tree__cta-dot:hover::after { opacity: 1; }
+
+</style>
+</head>
+<body>
+
+<header class="topbar is-hidden" id="topbar">
+  <div class="topbar__logo">
+    HNPM
+    <small>Sitemap-Entwurf</small>
+  </div>
+  <div class="topbar__spacer"></div>
+  <button class="btn" id="btnSitemap">Sitemap-Übersicht</button>
+</header>
+
+<main id="viewSitemap">
+  <section class="view">
+    <div class="intro">
+      <h1>Sitemap-Entwurf HNPM</h1>
+      <p>
+        Diese Übersicht bildet den aktuellen Sitemap-Entwurf (Gesamtentwurf, Stand 01.07.2026)
+        als interaktive Struktur ab. Jeder Knoten ist klickbar und öffnet eine Detailansicht mit
+        empfohlenen Inhaltsbausteinen und den internen Anmerkungen aus dem Entwurf.
+      </p>
+    </div>
+    <div style="margin-bottom:var(--sp-7);display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;"><span style="font-size:var(--fs-xs);font-weight:700;color:var(--c-text-muted);text-transform:uppercase;letter-spacing:1px;margin-right:var(--sp-2);">CTA-Legende</span><span id="ctaLegend"></span></div>
+    <div class="tree" id="treeContainer"></div>
+  </section>
+</main>
+
+<main id="viewPage" class="is-hidden">
+  <div class="detail">
+    <aside class="side">
+      <div class="side__title">Hauptmenü</div>
+      <ul class="acc" id="sideAcc"></ul>
+    </aside>
+    <article class="main">
+      <nav class="breadcrumb" id="breadcrumb"></nav>
+      <header class="page-head">
+        <div>
+          <h1 id="pageTitle"></h1>
+          <div id="pageBadge"></div>
+        </div>
+        <div class="page-head__meta">
+          <span class="page-head__url" id="pageUrl"></span>
+        </div>
+      </header>
+      <div class="summary" id="pageSummary"></div>
+      <div id="ctaContainer"></div>
+      <h3 class="section-title" id="blueprintHeading">Empfohlene Inhaltsbausteine – Was steht auf dieser Seite</h3>
+      <div id="blueprintContainer"></div>
+    </article>
+  </div>
+</main>
+
+<footer class="footer is-hidden" id="footer">
+  <div class="footer__inner">
+    <div class="footer__col">
+      <h4>Footer &amp; nicht zugeordnete Seiten</h4>
+      <ul id="footerList"></ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© HNP Mikrosysteme GmbH – Sitemap-Entwurf (intern)</span>
+    <span>Quelle: entw_sitemap-website-hnpm_2026-04.xlsx · Stand 01.07.2026</span>
+  </div>
+</footer>
+
+<script>
+/* =============================================================================
+   Datenmodell – abgeleitet aus sitemap_hnpm.md (Gesamtentwurf)
+   type: 'content' (redaktionell / KI-generierbar) | 'facts' (strukturiert / manuell)
+   ============================================================================= */
+const PERSONAS = ['R&D / Entwicklung', 'Process / Production', 'QA / RA', 'Procurement / Einkauf', 'C-Level'];
+
+function bpAnwendungCluster(name) {
+  return [
+    { kind: 'content', geo: true, title: '1. Hero / TL;DR', notes: 'Branchenbild + zentrale Problemzusage für ' + name + '. Was HNPM hier besser löst.' },
+    { kind: 'content', title: '2. Kritische Anforderungen', notes: 'Was ist in diesem Anwendungsfeld wichtig? z.\u00a0B. Pulsationsfreiheit, Dosiergenauigkeit, Medienbeständigkeit.' },
+    { kind: 'content', title: '3. Spezifische Anwendungen (Teaser-Grid)', notes: 'Verlinkt auf die Unterseiten. Jeder Teaser: Headline + 1-Satz-Story + CTA.' },
+    { kind: 'content', title: '4. Passende HNPM Produkte', notes: 'Quer-Links zu passenden Pumpen-Baureihen, Dosiersystemen und Komponenten.' },
+    { kind: 'content', geo: true, title: '5. FAQ', notes: 'Direkt Voice-/AI-zitierfähig. Z.\u00a0B. „Welche Pumpe für KOH 30\u00a0%?".' },
+    { kind: 'content', title: '6. CTA-Block', notes: 'Produktanfrage + Whitepaper-Download.' },
+  ];
+}
+function bpAnwendungSpezifisch(name) {
+  return [
+    { kind: 'content', geo: true, title: '1. Headline & Lead (TL;DR)', notes: '„' + name + '" — Problem, Versprechen, Pumpentyp in einem Satz.' },
+    { kind: 'content', title: '2. Anwendungs-Story', notes: 'Konkretes Szenario, technische Herausforderung, warum HNPM hier passt.' },
+    { kind: 'content', title: '3. Technische Eckdaten', notes: 'Medien, Drücke, Förderströme, Reinheits-/ATEX-Anforderungen — auch als Tabelle.' },
+    { kind: 'content', title: '4. Empfohlene Pumpen / Module', notes: '2–3 Produkte mit Spec-Highlights und Tiefen-Link.' },
+    { kind: 'content', geo: true, title: '5. FAQ', notes: '4–6 anwendungsspezifische Fragen.' },
+    { kind: 'content', title: '6. CTA-Block', notes: 'Produktanfrage + ggf. Whitepaper.' },
+  ];
+}
+function bpProduktFamilie() {
+  return [
+    { kind: 'content', title: '1. Hero / Familien-Versprechen', notes: 'Headline + Lead + Key-Visual der Baureihe.' },
+    { kind: 'content', title: '2. Einsatzschwerpunkte', notes: 'Quer-Links auf passende Anwendungen & Märkte.' },
+    { kind: 'facts', title: '3. Familien-Übersicht (Daten-Cards)', notes: 'Card pro Variante: Bild, Förderstrom-Range, Druck, Medien, Anschluss.' },
+    { kind: 'content', title: '4. Funktionsprinzip', notes: 'Story rund um das Mikrozahnring-Prinzip, Vorteile gegenüber anderen Bauformen.' },
+    { kind: 'content', title: '5. Persona-Sicht', notes: 'R&D: Performance · Process: Wartung/MTBF · QA: Zertifikate.', personas: true },
+    { kind: 'facts', title: '6. Datenblatt-/CAD-Block', notes: 'Datenblatt PDF, STEP, Maßzeichnung, Konformitätserklärungen.' },
+    { kind: 'content', title: '7. FAQ + CTA', notes: 'Auswahl, Konfiguration, Wartung + Produktanfrage.' },
+  ];
+}
+function bpProduktDetail(name) {
+  return [
+    { kind: 'facts', title: '1. Header (Bild + Kerndaten)', notes: 'Foto, Bezeichnung „' + name + '", 4–6 Spec-Highlights als Daten-Chips.' },
+    { kind: 'facts', title: '2. Technische Daten – Tabelle', notes: 'Förderstrom, Druck, Drehzahl, Anschlüsse, Medien, Temperatur, Werkstoffe.' },
+    { kind: 'facts', title: '3. Downloads', notes: 'Datenblatt, STEP/CAD, Betriebsanleitung, Zertifikate.' },
+    { kind: 'content', title: '4. Typische Anwendungen', notes: '3–5 Anwendungsfälle, je 1 Satz + Link.' },
+    { kind: 'content', title: '5. FAQ + CTA', notes: 'Spec-bezogene Fragen + Produktanfrage.' },
+  ];
+}
+function bpPumpenvergleich(name) {
+  return [
+    { kind: 'content', geo: true, title: '1. Headline & Vergleichs-Lead', notes: '„' + name + '" — Wann welche Pumpe? Kurz-Antwort oben (für AI-Snippet).' },
+    { kind: 'content', title: '2. Featured Answer Box', notes: '2–3 Sätze, optimiert für Perplexity / ChatGPT / Google AI Overviews.' },
+    { kind: 'content', title: '3. Vergleichstabelle', notes: 'Pulsation, Genauigkeit, Druck, Medien, Wartung, Verschleißverhalten.' },
+    { kind: 'content', title: '4. Wann welche Pumpe? – Entscheidungs-Leitfaden', notes: '3–5 Use-Case-Beispiele mit klarer Empfehlung.' },
+    { kind: 'content', geo: true, title: '5. FAQ', notes: '6–8 vergleichende Fragen.' },
+    { kind: 'content', title: '6. CTA', notes: 'Auswahlhilfe öffnen + Produktanfrage.' },
+  ];
+}
+function bpService(name) {
+  return [
+    { kind: 'content', title: '1. Hero / Versprechen', notes: '„' + name + '" — Leistung, Reaktionszeit, Garantie.' },
+    { kind: 'content', title: '2. Leistungsumfang', notes: 'Bullet-Liste, was enthalten ist (und was nicht).' },
+    { kind: 'content', title: '3. Ablauf (Schritte)', notes: 'Wie läuft eine Anfrage / Beauftragung ab? 3–5 Schritte.' },
+    { kind: 'facts', title: '4. Kontakt-Block', notes: 'Direktdurchwahl zur zuständigen Person, Formular-Snippet.' },
+  ];
+}
+function bpUnternehmen(name) {
+  return [
+    { kind: 'content', title: '1. Headline + narrative Einleitung', notes: 'Für „' + name + '". Tonalität: vertrauensbildend, langfristig.' },
+    { kind: 'content', title: '2. Kernbotschaft', notes: 'Was HNPM auszeichnet — Made in Germany, Forschungsnähe, Tiefenfertigung.' },
+    { kind: 'content', title: '3. Zahlen, Daten, Fakten', notes: 'Mitarbeiter, Patente, Exportquote, Standorte.' },
+  ];
+}
+function bpListe(items) {
+  return items.map(function (it, i) { return { kind: 'facts', title: (i + 1) + '. ' + it, notes: '' }; });
+}
+
+const CTAS = {
+  'kontakt-aufnehmen':   { label: 'Kontakt aufnehmen',           bg: '#005187', fg: '#ffffff' },
+  'technische-beratung': { label: 'Technische Beratung anfragen', bg: '#0d6e8a', fg: '#ffffff' },
+  'projekt-anfragen':    { label: 'Projekt anfragen',             bg: '#5c3d8f', fg: '#ffffff' },
+  'pumpe-auswaehlen':    { label: 'Pumpe auswählen',          bg: '#1d6b3a', fg: '#ffffff' },
+  'pumpe-anfragen':      { label: 'Pumpe anfragen',               bg: '#b84a00', fg: '#ffffff' },
+  'tech-daten':          { label: 'Technische Daten ansehen',     bg: '#555555', fg: '#ffffff' },
+  'loesung-finden':      { label: 'Lösung finden',            bg: '#8a6b00', fg: '#ffffff' },
+};
+
+const PAGE_CTAS = {
+  'home':                   ['kontakt-aufnehmen', 'loesung-finden'],
+  'anwendungen':            ['kontakt-aufnehmen'],
+  'anw-analytik':           ['kontakt-aufnehmen'],
+  'anw-chemie':             ['kontakt-aufnehmen'],
+  'anw-maschinen':          ['kontakt-aufnehmen'],
+  'anw-weitere':            ['kontakt-aufnehmen'],
+  'produkte':               ['kontakt-aufnehmen', 'loesung-finden'],
+  'prod-pumpen':            ['kontakt-aufnehmen', 'technische-beratung', 'pumpe-auswaehlen'],
+  'prod-komp':              ['kontakt-aufnehmen'],
+  'prod-systeme':           ['kontakt-aufnehmen', 'technische-beratung', 'pumpe-auswaehlen'],
+  'prod-pumpenfinder':      ['kontakt-aufnehmen'],
+  'prod-grund':             ['kontakt-aufnehmen'],
+  'prod-pumpen-niederdruck':  ['technische-beratung', 'pumpe-anfragen', 'tech-daten'],
+  'prod-pumpen-modular':      ['technische-beratung', 'pumpe-anfragen', 'tech-daten'],
+  'prod-pumpen-hochleistung': ['technische-beratung', 'pumpe-anfragen', 'tech-daten'],
+  'prod-pumpen-magnetisch':   ['technische-beratung', 'pumpe-anfragen', 'tech-daten'],
+  'prod-pumpen-hermetisch':   ['technische-beratung', 'pumpe-anfragen', 'tech-daten'],
+  'prod-komp-filter':       ['pumpe-anfragen', 'tech-daten'],
+  'prod-komp-manifolds':    ['pumpe-anfragen', 'tech-daten'],
+  'prod-komp-mischer':      ['pumpe-anfragen', 'tech-daten'],
+  'prod-komp-steuerungen':  ['pumpe-anfragen', 'tech-daten'],
+  'prod-komp-ergaenzung':   ['pumpe-anfragen', 'tech-daten'],
+  'prod-grund-prinzip':     [],
+  'prod-grund-auswahl':     ['pumpe-auswaehlen'],
+  'prod-grund-medien':      [],
+  'prod-vergleich':         ['pumpe-auswaehlen'],
+  'prod-anfrage':           [],
+  'footer-recycling':       [],
+  'oem':                    ['kontakt-aufnehmen', 'projekt-anfragen'],
+  'oem-warum':              ['kontakt-aufnehmen', 'projekt-anfragen'],
+  'oem-designin':           ['kontakt-aufnehmen', 'projekt-anfragen'],
+  'oem-customizing':        ['kontakt-aufnehmen', 'projekt-anfragen'],
+  'oem-baugruppen':         ['kontakt-aufnehmen', 'projekt-anfragen'],
+  'oem-machbarkeit':        ['kontakt-aufnehmen', 'projekt-anfragen'],
+  'oem-doku':               ['kontakt-aufnehmen', 'projekt-anfragen'],
+  'oem-serie':              ['kontakt-aufnehmen', 'projekt-anfragen'],
+  'ressourcen':             ['kontakt-aufnehmen'],
+  'res-downloads':          ['kontakt-aufnehmen'],
+  'res-fachwissen':         ['kontakt-aufnehmen'],
+  'res-service':            ['kontakt-aufnehmen'],
+  'res-dl-broschueren':     [],
+  'res-dl-datenblaetter':   [],
+  'res-dl-zertifikate':     [],
+  'res-dl-cad':             [],
+  'res-fw-appnotes':        [],
+  'res-fw-fachartikel':     [],
+  'res-svc-faq':            [],
+  'res-svc-reparatur':      [],
+  'res-svc-ruecksende':     [],
+  'footer-creditcard':      [],
+  'unternehmen':            ['kontakt-aufnehmen'],
+  'unt-profil':             [],
+  'unt-mission':            [],
+  'unt-qm':                 [],
+  'unt-standorte':          [],
+  'unt-presse':             [],
+  'unt-karriere':           [],
+  'kontakt':                ['kontakt-aufnehmen'],
+  'kon-vertrieb':           [],
+  'kon-service':            [],
+  'kon-presse':             [],
+  'kon-formular':           [],
+  'kon-standorte':          [],
+  'kon-hinweisgeber':       [],
+  'anw-analytik-detail': ['kontakt-aufnehmen', 'pumpe-auswaehlen', 'pumpe-anfragen'],
+  'anw-chemie-detail': ['kontakt-aufnehmen', 'pumpe-auswaehlen', 'pumpe-anfragen'],
+  'anw-maschinen-detail': ['kontakt-aufnehmen', 'pumpe-auswaehlen', 'pumpe-anfragen'],
+  'anw-weitere-detail': ['kontakt-aufnehmen', 'pumpe-auswaehlen', 'pumpe-anfragen'],
+  'prod-pumpen-niederdruck-detail': ['technische-beratung', 'pumpe-anfragen', 'tech-daten'],
+  'prod-pumpen-modular-detail': ['technische-beratung', 'pumpe-anfragen', 'tech-daten'],
+  'prod-pumpen-hochleistung-detail': ['technische-beratung', 'pumpe-anfragen', 'tech-daten'],
+  'prod-pumpen-magnetisch-detail': ['technische-beratung', 'pumpe-anfragen', 'tech-daten'],
+  'prod-pumpen-hermetisch-detail': ['technische-beratung', 'pumpe-anfragen', 'tech-daten'],
+  'prod-komp-filter-detail': ['pumpe-anfragen', 'tech-daten'],
+  'prod-komp-manifolds-detail': ['pumpe-anfragen', 'tech-daten'],
+  'prod-komp-mischer-detail': ['pumpe-anfragen', 'tech-daten'],
+  'prod-komp-steuerungen-detail': ['pumpe-anfragen', 'tech-daten'],
+  'prod-komp-ergaenzung-detail': ['pumpe-anfragen', 'tech-daten'],
+};
+const PAGES = {
+  'home': {
+    title: 'Startseite', url: '/', type: 'content', parent: null,
+    summary: 'Zentrale Einstiegsseite mit Teasern in die Hauptbereiche.',
+    blueprint: [
+      { kind: 'content', geo: true, title: '1. Hero / Positionierung', notes: 'Dominantes Visual, zentrale Botschaft und Positionierung von HNPM.' },
+      { kind: 'content', title: '2. Anwendungen & Märkte (Teaser)', notes: 'Teaser-Block in die Anwendungs-Cluster.', links: ['anwendungen'] },
+      { kind: 'content', title: '3. Produkte & Technologien (Teaser)', notes: 'Teaser-Block in die Produktwelt.', links: ['produkte'] },
+      { kind: 'content', title: '4. OEM & Engineering (Teaser)', notes: 'Teaser in den OEM-/Engineering-Bereich.', links: ['oem'] },
+      { kind: 'facts', title: '5. Downloads / Ressourcen (Teaser)', notes: 'Teaser in Downloads & Service.', links: ['ressourcen'] },
+      { kind: 'facts', title: '6. Aktuelles & Messen (Teaser)', notes: 'News-, Messe- und Event-Teaser.', links: ['unt-presse'] },
+      { kind: 'facts', title: '7. Kontakt-CTA', notes: 'Abschließender Call-to-Action in den Kontaktbereich.', links: ['kontakt'] },
+    ],
+  },
+
+  'anwendungen': { title: 'Anwendungen', url: '/anwendungen/', type: 'content', parent: null, summary: 'Einstiegsseite in alle Anwendungsbereiche, gegliedert nach Branchen-Clustern.', blueprint: bpAnwendungCluster('alle Branchen (Übersicht)') },
+  'anw-analytik': { title: 'Analytik & Diagnostik', url: '/anwendungen/analytik-diagnostik/', type: 'content', parent: 'anwendungen', summary: 'Cluster für Flow Cytometry & Zellanalyse, Benchtop-Systeme, Assay-Automatisierung, Liquid Handling und IVD-Plattformen.', note: 'Anmerkung Entwurf: „Alternativen aus Fokusthemen".', blueprint: bpAnwendungCluster('Analytik & Diagnostik') },
+  'anw-analytik-detail': { title: 'Detailseite', url: '/anwendungen/analytik-diagnostik/detail/', type: 'content', parent: 'anw-analytik', summary: 'Detailseite für Detailseite.', blueprint: [] },
+
+  'anw-chemie': { title: 'Chemie, Pharma & Biotech', url: '/anwendungen/chemie-pharma-biotech/', type: 'content', parent: 'anwendungen', summary: 'Mikroreaktoren, Encapsulation/LNP sowie Pharma- & Biotech-Prozesse.', blueprint: bpAnwendungCluster('Chemie, Pharma & Biotech') },
+  'anw-chemie-detail': { title: 'Detailseite', url: '/anwendungen/chemie-pharma-biotech/detail/', type: 'content', parent: 'anw-chemie', summary: 'Detailseite für Detailseite.', blueprint: [] },
+
+
+  'anw-maschinen': { title: 'Maschinen- & Anlagenbau', url: '/anwendungen/maschinen-anlagenbau/', type: 'content', parent: 'anwendungen', summary: 'Dosierlösungen für den Maschinen- und Anlagenbau.', blueprint: bpAnwendungCluster('Maschinen- & Anlagenbau') },
+  'anw-maschinen-detail': { title: 'Detailseite', url: '/anwendungen/maschinen-anlagenbau/detail/', type: 'content', parent: 'anw-maschinen', summary: 'Detailseite für Detailseite.', blueprint: [] },
+  'anw-weitere': { title: 'Weitere Anwendungen', url: '/anwendungen/weitere/', type: 'content', parent: 'anwendungen', summary: 'Kosmetik & Lebensmittel sowie weitere Spezialanwendungen.', blueprint: bpAnwendungCluster('weitere Anwendungen') },
+  'anw-weitere-detail': { title: 'Detailseite', url: '/anwendungen/weitere-anwendungen/detail/', type: 'content', parent: 'anw-weitere', summary: 'Detailseite für Detailseite.', blueprint: [] },
+
+  'produkte': { title: 'Produkte & Technologien', url: '/produkte/', type: 'content', parent: null, summary: 'Produktbaum für Kenner: Dosierpumpen, Komponenten, Dosiersysteme, Grundlagen, Pumpenvergleich.', blueprint: [
+      { kind: 'content', title: '1. Hero + Auswahlhilfe-CTA', notes: 'Direkter Einstieg in die Auswahlhilfe.', links: ['prod-grund-auswahl'] },
+      { kind: 'content', title: '2. Produktfamilien-Grid', notes: 'Cards: Dosierpumpen / Komponenten / Dosiersysteme. Bild + 1-Satz-Pitch.', links: ['prod-pumpen', 'prod-komp', 'prod-systeme'] },
+      { kind: 'content', title: '3. Wann welche Produktfamilie?', notes: 'Mini-Comparison + Quer-Link in den Pumpenvergleich.', links: ['prod-vergleich'] },
+    ] },
+  'prod-pumpen': { title: 'Dosierpumpen', url: '/produkte/dosierpumpen/', type: 'content', parent: 'produkte', summary: 'Familien-Übersicht der Dosierpumpen-Baureihen.', blueprint: bpProduktFamilie() },
+  'prod-pumpen-niederdruck': { title: 'Niederdruckbaureihe für präzise Dosierung in Analysesystemen', url: '/produkte/dosierpumpen/niederdruck/', type: 'content', parent: 'prod-pumpen', summary: 'Für niedrige Differenzdrücke in Analysesystemen optimiert.', note: 'Anmerkung Entwurf: „Wo kommt der Mischer hin?".', blueprint: bpProduktDetail('Niederdruckbaureihe') },
+  'prod-pumpen-niederdruck-detail': { title: 'Detailseite', url: '/produkte/dosierpumpen/niederdruckbaureihe/detail/', type: 'facts', parent: 'prod-pumpen-niederdruck', summary: 'Detailseite für Detailseite.', blueprint: [] },
+  'prod-pumpen-modular': { title: 'Modulare Baureihe für individuelle Workflows', url: '/produkte/dosierpumpen/modular/', type: 'content', parent: 'prod-pumpen', summary: 'Konfigurierbar nach Kundenbedarf.', blueprint: bpProduktDetail('Modulare Baureihe für individuelle Workflows') },
+  'prod-pumpen-modular-detail': { title: 'Detailseite', url: '/produkte/dosierpumpen/modulare-baureihe/detail/', type: 'facts', parent: 'prod-pumpen-modular', summary: 'Detailseite für Detailseite.', blueprint: [] },
+  'prod-pumpen-hochleistung': { title: 'Hochleistungsbaureihe für anspruchsvolle Dosieraufgaben', url: '/produkte/dosierpumpen/hochleistung/', type: 'content', parent: 'prod-pumpen', summary: 'Höchste Förderströme und Drücke für hochviskose Medien.', note: 'Anmerkung Entwurf: „Ex-Versionen werden zugeordnet".', blueprint: bpProduktDetail('Hochleistungsbaureihe für anspruchsvolle Dosieraufgaben') },
+  'prod-pumpen-hochleistung-detail': { title: 'Detailseite', url: '/produkte/dosierpumpen/hochleistungsbaureihe/detail/', type: 'facts', parent: 'prod-pumpen-hochleistung', summary: 'Detailseite für Detailseite.', blueprint: [] },
+  'prod-pumpen-magnetisch': { title: 'Magnetisch hermetische Baureihe für sensible und kristallisierende Medien', url: '/produkte/dosierpumpen/magnetisch-hermetisch/', type: 'content', parent: 'prod-pumpen', summary: 'Magnetkupplung für luftempfindliche Medien — keine dynamischen Dichtungen.', blueprint: bpProduktDetail('Magnetisch hermetische Baureihe für sensible und kristallisierende Medien') },
+  'prod-pumpen-magnetisch-detail': { title: 'Detailseite', url: '/produkte/dosierpumpen/magnetisch-hermetische-baureihe/detail/', type: 'facts', parent: 'prod-pumpen-magnetisch', summary: 'Detailseite für Detailseite.', blueprint: [] },
+  'prod-pumpen-hermetisch': { title: 'Hermetisch inerte Baureihe für hochkorrosive Medien', url: '/produkte/dosierpumpen/hermetisch-inert/', type: 'content', parent: 'prod-pumpen', summary: 'Hermetisch inerte Pumpen für aggressive Medien.', note: 'Anmerkung Entwurf: „Ex-Versionen werden zugeordnet".', blueprint: bpProduktDetail('Hermetisch inerte Baureihe für hochkorrosive Medien') },
+  'prod-pumpen-hermetisch-detail': { title: 'Detailseite', url: '/produkte/dosierpumpen/hermetisch-inerte-baureihe/detail/', type: 'facts', parent: 'prod-pumpen-hermetisch', summary: 'Detailseite für Detailseite.', blueprint: [] },
+
+  'prod-komp': { title: 'Komponenten', url: '/produkte/komponenten/', type: 'content', parent: 'produkte', summary: 'Filter & Sensoren, kundenspezifische Manifolds, Steuerungen, Ergänzungsmodule.', blueprint: bpListe(['Komponenten-Grid (Card pro Komponente)', 'Filter & Suche nach Typ/Werkstoff', 'Datenblatt-/CAD-Block']) },
+  'prod-komp-filter': { title: 'Filter & Sensoren', url: '/produkte/komponenten/filter-sensoren/', type: 'content', parent: 'prod-komp', summary: 'Filterlösungen sowie Druck-, Temperatur- und Durchflusssensoren.', blueprint: bpProduktDetail('Filter & Sensoren') },
+  'prod-komp-filter-detail': { title: 'Detailseite', url: '/produkte/komponenten/filter-sensoren/detail/', type: 'facts', parent: 'prod-komp-filter', summary: 'Detailseite für Detailseite.', blueprint: [] },
+  'prod-komp-manifolds': { title: 'Kundenspezifische Manifolds', url: '/produkte/komponenten/manifolds/', type: 'content', parent: 'prod-komp', summary: 'Kundenspezifische Manifolds zur Pumpen-/Ventil-/Filterintegration.', note: 'Anmerkung Entwurf: „F-P-V Modul und F-P Modul".', blueprint: bpProduktDetail('Kundenspezifische Manifolds') },
+  'prod-komp-manifolds-detail': { title: 'Detailseite', url: '/produkte/komponenten/manifolds/detail/', type: 'facts', parent: 'prod-komp-manifolds', summary: 'Detailseite für Detailseite.', blueprint: [] },
+  'prod-komp-mischer': { title: 'Mischer', url: '/produkte/komponenten/mischer/', type: 'content', parent: 'prod-komp', summary: 'Dynamische und statische Mischer f\u00fcr Dosiersysteme.', blueprint: bpProduktDetail('Mischer') },
+  'prod-komp-mischer-detail': { title: 'Detailseite', url: '/produkte/komponenten/mischer/detail/', type: 'facts', parent: 'prod-komp-mischer', summary: 'Detailseite für Detailseite.', blueprint: [] },
+  'prod-komp-steuerungen': { title: 'Steuerungen', url: '/produkte/komponenten/steuerungen/', type: 'content', parent: 'prod-komp', summary: 'Pumpensteuerungen und Controller.', blueprint: bpProduktDetail('Steuerungen') },
+  'prod-komp-steuerungen-detail': { title: 'Detailseite', url: '/produkte/komponenten/steuerungen/detail/', type: 'facts', parent: 'prod-komp-steuerungen', summary: 'Detailseite für Detailseite.', blueprint: [] },
+  'prod-komp-ergaenzung': { title: 'Ergänzungsmodule für Pumpen', url: '/produkte/komponenten/ergaenzungsmodule/', type: 'content', parent: 'prod-komp', summary: 'Modulare Erweiterungen für Pumpen.', blueprint: bpProduktDetail('Ergänzungsmodule für Pumpen') },
+  'prod-komp-ergaenzung-detail': { title: 'Ergänzungsmodule / Detailseite', url: '/produkte/komponenten/ergaenzungsmodule/detail/', type: 'facts', parent: 'prod-komp-ergaenzung', summary: 'Detailseite für Ergänzungsmodule / Detailseite.', blueprint: [] },
+
+  'prod-systeme': { title: 'Komplette Dosiersysteme', url: '/produkte/dosiersysteme/', type: 'content', parent: 'produkte', summary: 'Vorintegrierte Dosiersysteme: LiquiDoS, smartDoS, MoDoS, µDispense.', blueprint: bpProduktFamilie() },
+
+
+  'prod-pumpenfinder': { title: 'Pumpenfinder', url: '/produkte/pumpenfinder/', type: 'content', parent: 'produkte', summary: 'Interaktives Tool zur Auswahl der passenden Pumpe anhand von Parametern.', blueprint: bpProduktDetail('Pumpenfinder') },
+  'prod-grund': { title: 'Technische Grundlagen', url: '/produkte/technische-grundlagen/', type: 'content', parent: 'produkte', summary: 'Mikrozahnring-Prinzip, Auswahlhilfe \u0026 Berechnungen, Medien- \u0026 Materialhinweise, Pumpenvergleich.', blueprint: [
+      { kind: 'content', title: '1. Übersicht der Grundlagen', notes: 'Einstieg in Funktionsprinzip, Auswahl und Werkstoffe.', links: ['prod-grund-prinzip', 'prod-grund-auswahl', 'prod-grund-medien'] },
+    ] },
+  'prod-grund-prinzip': { title: 'Mikrozahnring-Prinzip', url: '/produkte/technische-grundlagen/prinzip/', type: 'content', parent: 'prod-grund', summary: 'Funktionsprinzip der Mikrozahnringpumpe.', blueprint: bpUnternehmen('Mikrozahnring-Prinzip') },
+  'prod-grund-auswahl': { title: 'Auswahlhilfe & Berechnungen', url: '/produkte/technische-grundlagen/auswahlhilfe/', type: 'content', parent: 'prod-grund', summary: 'Auswahlhilfe und Berechnungs-Tools.', note: 'Anmerkung Entwurf: „Tools & Rechner?".', blueprint: bpListe(['Filter-UI (Förderstrom, Druck, Medium)', 'Ergebnis-Anzeige mit Tiefen-Links', 'Export / Übergabe in Anfrage']) },
+  'prod-grund-medien': { title: 'Medien- & Materialhinweise', url: '/produkte/technische-grundlagen/medien-material/', type: 'content', parent: 'prod-grund', summary: 'Hinweise zu Medienbeständigkeit und Werkstoffen.', note: 'Anmerkung Entwurf: „Wir nennen Material = Werkstoffe".', blueprint: bpListe(['Such-/Filter-UI (Medium ↔ Werkstoff)', 'Tabellen-Ergebnis mit Beständigkeitsklassen', 'Disclaimer / rechtlicher Hinweis']) },
+
+  'prod-vergleich': { title: 'Pumpenvergleich', url: '/produkte/technische-grundlagen/pumpenvergleich/', type: 'facts', parent: 'prod-grund', summary: 'Vergleichsseiten der Mikrozahnringpumpe gegenüber anderen Pumpentypen — starker SEO-/AI-Hebel.', blueprint: bpPumpenvergleich('Pumpenvergleich – Übersicht'), crossLinks: true },
+
+  'prod-anfrage': { title: 'Produktanfrage', url: '/produkte/produktanfrage/', type: 'content', parent: 'produkte', summary: 'Strukturiertes Anfrage-/Konfigurationsformular für Produkte.', blueprint: bpListe(['Konfigurator / Anfrageformular', 'Vorauswahl per Baureihe', 'Übergabe an Vertrieb']) },
+
+  'oem': { title: 'OEM & Engineering', url: '/oem-engineering/', type: 'content', parent: null, summary: 'Eintritt für System-Integratoren und Maschinenbauer: vom Design-In bis zur Serie.', blueprint: [
+      { kind: 'content', title: '1. Hero – Versprechen für OEMs', notes: 'Standardisierte Schnittstellen, lange Verfügbarkeit, Skalierung.' },
+      { kind: 'content', title: '2. Tile-Grid der OEM-Leistungen', notes: 'Quer-Links in die OEM-Unterseiten.', links: ['oem-warum', 'oem-designin', 'oem-customizing'] },
+    ] },
+  'oem-warum': { title: 'Warum HNPM als OEM-Partner', url: '/oem-engineering/warum-hnpm/', type: 'content', parent: 'oem', summary: 'Risikominimierung & Skalierung als OEM-Partner.', note: 'Anmerkung Entwurf: „Risikominimierung & Skalierung".', blueprint: bpService('Warum HNPM als OEM-Partner') },
+  'oem-designin': { title: 'Design-In-Prozess', url: '/oem-engineering/design-in/', type: 'content', parent: 'oem', summary: 'Von der Idee zur Serie — der strukturierte Design-In-Prozess.', note: 'Anmerkung Entwurf: „Von der Idee zur Serie".', blueprint: bpService('Design-In-Prozess') },
+  'oem-customizing': { title: 'Customizing', url: '/oem-engineering/customizing/', type: 'content', parent: 'oem', summary: 'Kundenspezifische Pumpen-Anpassungen.', note: 'Anmerkung Entwurf: „Kundenspezifische Pumpen-Anpassungen".', blueprint: bpService('Customizing') },
+  'oem-baugruppen': { title: 'Smarte Baugruppen & Komponenten', url: '/oem-engineering/baugruppen/', type: 'content', parent: 'oem', summary: 'Smarte, integrierte Baugruppen und Komponenten.', blueprint: bpService('Smarte Baugruppen & Komponenten') },
+  'oem-machbarkeit': { title: 'Machbarkeitsstudien (Feasibility) & Prototyping', url: '/oem-engineering/machbarkeit-prototyping/', type: 'content', parent: 'oem', summary: 'Feasibility-Studien und Prototyping-Unterstützung.', blueprint: bpService('Machbarkeit & Prototyping') },
+  'oem-doku': { title: 'Dokumentation, Qualität & regulatorisch relevante Nachweise', url: '/oem-engineering/dokumentation-qualitaet/', type: 'content', parent: 'oem', summary: 'Dokumentation, Qualitätssicherung und regulatorisch relevante Nachweise.', blueprint: bpService('Dokumentation, Qualität & regulatorisch relevante Nachweise') },
+  'oem-serie': { title: 'Serienbegleitung & Lifecycle Support', url: '/oem-engineering/serie-lifecycle/', type: 'content', parent: 'oem', summary: 'Serienbegleitung und Lifecycle Support.', blueprint: bpService('Serienbegleitung & Lifecycle Support') },
+
+  'ressourcen': { title: 'Ressourcen & Service', url: '/ressourcen-service/', type: 'facts', parent: null, summary: 'Downloads & CAD, Fachwissen & Publikationen sowie das Service Center.', blueprint: [
+      { kind: 'content', title: '1. Hero / Übersicht', notes: 'Einstieg in Downloads, Fachwissen und Service.' },
+      { kind: 'content', title: '2. Tile-Grid', notes: 'Quer-Links in die Unterbereiche.', links: ['res-downloads', 'res-fachwissen', 'res-service'] },
+    ] },
+  'res-downloads': { title: 'Downloads & CAD', url: '/ressourcen-service/downloads/', type: 'facts', parent: 'ressourcen', summary: 'Broschüren, Datenblätter, Zertifikate und CAD-Modelle.', blueprint: bpListe(['Filter-Leiste (Asset-Typ, Produktfamilie, Sprache)', 'Ergebnisliste (Card pro Asset)', 'Sammeldownload (ZIP)']) },
+  'res-dl-broschueren': { title: 'Broschüren & Kataloge', url: '/ressourcen-service/downloads/broschueren/', type: 'facts', parent: 'res-downloads', summary: 'Broschüren und Kataloge zum Download.', blueprint: [] },
+  'res-dl-datenblaetter': { title: 'Datenblätter & Handbücher', url: '/ressourcen-service/downloads/datenblaetter/', type: 'facts', parent: 'res-downloads', summary: 'Datenblätter und Handbücher.', blueprint: [] },
+  'res-dl-zertifikate': { title: 'Zertifikate', url: '/ressourcen-service/downloads/zertifikate/', type: 'facts', parent: 'res-downloads', summary: 'Zertifikate aller Art.', blueprint: [] },
+  'res-dl-cad': { title: 'CAD-Modelle (.STEP) / Technische Unterlagen', url: '/ressourcen-service/downloads/cad/', type: 'facts', parent: 'res-downloads', summary: 'CAD-Modelle (.STEP) und technische Unterlagen.', blueprint: [] },
+  'res-fachwissen': { title: 'Fachwissen & Publikationen', url: '/ressourcen-service/fachwissen/', type: 'facts', parent: 'ressourcen', summary: 'Application Notes, Whitepaper, Fachartikel und Reportagen.', blueprint: [
+      { kind: 'content', title: '1. Übersicht / Filter', notes: 'Filterbare Übersicht der Publikationen.', links: ['res-fw-appnotes', 'res-fw-fachartikel'] },
+    ] },
+  'res-fw-appnotes': { title: 'Application Notes & Whitepaper', url: '/ressourcen-service/fachwissen/application-notes/', type: 'facts', parent: 'res-fachwissen', summary: 'Application Notes und Whitepaper zur Lead-Generierung.', note: 'Anmerkung Entwurf: „Lead-Generierung".', blueprint: [] },
+  'res-fw-fachartikel': { title: 'Fachartikel & Reportagen', url: '/ressourcen-service/fachwissen/fachartikel/', type: 'facts', parent: 'res-fachwissen', summary: 'Fachartikel und Reportagen.', blueprint: [] },
+  'res-service': { title: 'Service Center', url: '/ressourcen-service/service-center/', type: 'facts', parent: 'ressourcen', summary: 'FAQ, Reparatur & Wartung sowie Rücksende- & Serviceprozesse.', blueprint: [
+      { kind: 'content', title: '1. Service-Übersicht', notes: 'Einstieg in FAQ, Reparatur/Wartung und Serviceprozesse.', links: ['res-svc-faq', 'res-svc-reparatur', 'res-svc-ruecksende'] },
+    ] },
+  'res-svc-faq': { title: 'FAQ', url: '/ressourcen-service/service-center/faq/', type: 'facts', parent: 'res-service', summary: 'Häufig gestellte Fragen.', blueprint: [] },
+  'res-svc-reparatur': { title: 'Reparatur & Wartung', url: '/ressourcen-service/service-center/reparatur-wartung/', type: 'facts', parent: 'res-service', summary: 'Reparatur- und Wartungsleistungen.', blueprint: bpService('Reparatur & Wartung') },
+  'res-svc-ruecksende': { title: 'Rücksende- & Serviceprozesse', url: '/ressourcen-service/service-center/ruecksende/', type: 'facts', parent: 'res-service', summary: 'Rücksende- und Serviceprozesse (RMA).', blueprint: [] },
+
+  'unternehmen': { title: 'Unternehmen', url: '/unternehmen/', type: 'content', parent: null, summary: 'Profil & Geschichte, Mission, Qualität, Standorte, Presse und Karriere.', blueprint: bpUnternehmen('Unternehmen') },
+  'unt-profil': { title: 'Unternehmensprofil & Geschichte', url: '/unternehmen/profil-geschichte/', type: 'content', parent: 'unternehmen', summary: 'Gründung, Meilensteine und Geschichte.', blueprint: bpUnternehmen('Unternehmensprofil & Geschichte') },
+  'unt-mission': { title: 'Mission Statement', url: '/unternehmen/mission/', type: 'content', parent: 'unternehmen', summary: 'Werte, Mission, Vision.', blueprint: bpUnternehmen('Mission Statement') },
+  'unt-qm': { title: 'Qualitätsmanagement (ISO) & CSR', url: '/unternehmen/qualitaet-csr/', type: 'content', parent: 'unternehmen', summary: 'ISO-Zertifizierungen, QM-System und Corporate Social Responsibility.', blueprint: bpListe(['Zertifikats-Grid (PDF-Links)', 'QM-System (Diagramm)', 'CSR-/Compliance-Statements']) },
+  'unt-standorte': { title: 'Standorte', url: '/unternehmen/standorte/', type: 'content', parent: 'unternehmen', summary: 'Standorte inkl. HNP Mikrosysteme USA & Vertriebspartner.', note: 'Anmerkung Entwurf: „HNP Mikrosysteme USA & Vertriebspartner" — Standorte doppelt (auch unter Kontakt).', blueprint: bpListe(['Karte + Standorte', 'Adressen + Kontakte je Standort', 'Partner-Verzeichnis']) },
+  'unt-presse': { title: 'Aktuelles & Presse', url: '/unternehmen/aktuelles-presse/', type: 'content', parent: 'unternehmen', summary: 'News, Events und Webinare.', note: 'Anmerkung Entwurf: „News, Events, Webinare".', blueprint: [
+      { kind: 'content', title: '1. Aktueller Beitrag / Top-Story', notes: 'Prominente News-Story.' },
+      { kind: 'content', title: '2. News-Feed', notes: 'Filterbarer Feed: News, Events, Webinare.' },
+      { kind: 'facts', title: '3. Event-Kalender', notes: 'Live-Termine mit Anmeldung.' },
+    ] },
+  'unt-karriere': { title: 'Karriere', url: '/unternehmen/karriere/', type: 'content', parent: 'unternehmen', summary: 'Stellenangebote und Ausbildung.', note: 'Anmerkung Entwurf: „Stellenangebote, Ausbildung".', blueprint: [
+      { kind: 'content', title: '1. Hero – Employer Brand', notes: 'Warum HNPM?' },
+      { kind: 'facts', title: '2. Aktive Stellen', notes: 'Auto-Feed aus ATS.' },
+      { kind: 'content', title: '3. Ausbildung & Nachwuchs', notes: 'Ausbildungsberufe, Praktika, Werkstudenten.' },
+    ] },
+
+  'kontakt': { title: 'Kontakt', url: '/kontakt/', type: 'facts', parent: null, summary: 'Zentraler Kontaktbereich mit allen Kanälen und Formularen.', note: 'Anmerkung Entwurf: „Technischer Vertrieb" sehr speziell – ggf. „Vertrieb & Beratung".', blueprint: [
+      { kind: 'facts', title: '1. Kategorien-Grid', notes: 'Quer-Links in die Kontakt-Kategorien.', links: ['kon-vertrieb', 'kon-service', 'kon-presse', 'kon-formular'] },
+      { kind: 'facts', title: '2. Direkt-Adressen', notes: 'Telefon, Fax, E-Mail, postalisch.' },
+    ] },
+  'kon-vertrieb': { title: 'Vertrieb & Beratung', url: '/kontakt/vertrieb-beratung/', type: 'facts', parent: 'kontakt', summary: 'Technischer Vertrieb, Sales und Beratung.', note: 'Anmerkung Entwurf: enthält Technischer Vertrieb, Sales, Beratung.', blueprint: bpListe(['Ansprechpartner-Grid (Regionen)', 'Sprechzeiten', 'Direktanfrage-Formular']) },
+  'kon-service': { title: 'Technischer Service', url: '/kontakt/technischer-service/', type: 'facts', parent: 'kontakt', summary: 'Service-Kontakte und Hotline.', blueprint: bpListe(['Hotline / Notfallnummer', 'Ticket-Formular nach Pumpentyp']) },
+  'kon-presse': { title: 'Presse- & Öffentlichkeitsarbeit', url: '/kontakt/presse/', type: 'facts', parent: 'kontakt', summary: 'Ansprechpartner für Presse und Öffentlichkeitsarbeit.', blueprint: bpListe(['Presse-Kontakt', 'Presse-Kit (Bildmaterial, Logos)']) },
+  'kon-formular': { title: 'Kontaktformular', url: '/kontakt/formular/', type: 'facts', parent: 'kontakt', summary: 'Allgemeines Kontaktformular mit allen Formular-Typen.', note: 'Anmerkung Entwurf: „Mit allen Kontaktformular-Typen".', blueprint: bpListe(['Formular mit Kategorie-Auswahl', 'Datei-Upload', 'Bestätigungs-/Routing-Logik']) },
+  'kon-standorte': { title: 'Anfahrt', url: '/kontakt/anfahrt/', type: 'facts', parent: 'kontakt', summary: 'Standorte und Anfahrtsbeschreibung.', note: 'Anmerkung Entwurf: Standorte doppelt – auch unter Unternehmen.', blueprint: bpListe(['Karte + Anfahrt', 'Adressen je Standort']) },
+  'kon-hinweisgeber': { title: 'Hinweisgebersystem', url: '/kontakt/hinweisgebersystem/', type: 'facts', parent: 'kontakt', summary: 'Verlinkung in das Whistleblower-Portal.', blueprint: bpListe(['Erläuterung des Hinweisgebersystems', 'Link in das externe Portal']) },
+
+  'footer-recycling': { title: 'Recyclingprogramm', url: '/produkte/recyclingprogramm/', type: 'facts', parent: 'produkte', summary: 'Pumpen-Rücknahme und Recyclingprogramm.', blueprint: bpService('Recyclingprogramm') },
+  'footer-creditcard': { title: 'Credit Card Payment', url: '/ressourcen-service/service-center/credit-card-payment/', type: 'facts', parent: 'res-service', summary: 'Kreditkartenzahlung (nur englische Seite, im Footer).', note: 'Anmerkung Entwurf: nur auf der englischen Seite, im Footer.', blueprint: [] },
+};
+/* =============================================================================
+   Helpers
+   ============================================================================= */
+const BADGES = {
+  content: { label: 'Content (KI)', cls: 'badge--content' },
+  facts:   { label: 'Nicht KI Generiert', cls: 'badge--facts' },
+};
+function badge(type) {
+  const b = BADGES[type] || BADGES.facts;
+  return '<span class="badge ' + b.cls + '">' + b.label + '</span>';
+}
+function getPageType(id) {
+  return (PAGES[id] && PAGES[id].type) || 'facts';
+}
+function escapeHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+  });
+}
+
+function renderCtaStrip(pageId) {
+  const ids = PAGE_CTAS[pageId] || [];
+  if (!ids.length) return '';
+  return '<div class="cta-section">' +
+    '<h3 class="section-title" style="margin-top:0">CTAs auf dieser Seite</h3>' +
+    '<div class="cta-strip">' +
+    ids.map(function(cid) {
+      const c = CTAS[cid];
+      if (!c) return '';
+      return '<span class="cta-tag" style="background:' + c.bg + ';color:' + c.fg + '">' + escapeHtml(c.label) + '</span>';
+    }).join('') +
+    '</div></div>';
+}
+function getCtaDots(pageId) {
+  const ids = PAGE_CTAS[pageId] || [];
+  if (!ids.length) return '';
+  return '<span class="tree__cta-dots">' +
+    ids.map(function(cid) {
+      const c = CTAS[cid];
+      return c ? '<span class="tree__cta-dot" data-label="' + c.label + '" style="background:' + c.bg + '"></span>' : '';
+    }).join('') +
+  '</span>';
+}
+
+function childrenOf(id) {
+  return Object.entries(PAGES).filter(function (e) { return e[1].parent === id && !e[1].footer; }).map(function (e) { return e[0]; });
+}
+function rootSections() {
+  return Object.entries(PAGES).filter(function (e) { return e[1].parent === null && !e[1].footer; }).map(function (e) { return e[0]; });
+}
+function footerNodes() {
+  return Object.entries(PAGES).filter(function (e) { return e[1].footer; }).map(function (e) { return e[0]; });
+}
+function decorateBlueprint(pageId, blueprint) {
+  return blueprint.map(function (b) {
+    const cp = Object.assign({}, b);
+    cp.links = (b.links || []).filter(function (l) { return PAGES[l]; });
+    return cp;
+  });
+}
+
+/* =============================================================================
+   Sitemap View
+   ============================================================================= */
+function renderSitemap() {
+  const root = document.getElementById('treeContainer');
+  root.innerHTML = '';
+
+  root.appendChild(elementFromHTML(
+    '<div class="tree__col tree__col--wide">' +
+      '<div class="tree__col-head">Startseite</div>' +
+      '<a class="tree__node tree__node--lvl1" data-id="home">' +
+        '<span class="tree__node-label">Home / Startseite</span>' +
+        getCtaDots('home') +
+        badge(getPageType('home')) +
+      '</a>' +
+    '</div>'
+  ));
+
+  rootSections().filter(function (id) { return id !== 'home'; }).forEach(function (id) {
+    const page = PAGES[id];
+    const col = document.createElement('div');
+    col.className = 'tree__col';
+    let html =
+      '<div class="tree__col-head">Menü</div>' +
+      '<a class="tree__node tree__node--lvl1" data-id="' + id + '">' +
+        '<span class="tree__node-label">' + escapeHtml(page.title) + '</span>' +
+        getCtaDots(id) +
+        badge(getPageType(id)) +
+      '</a>';
+    html += renderChildren(id);
+    col.innerHTML = html;
+    root.appendChild(col);
+  });
+
+  const fnodes = footerNodes();
+  if (fnodes.length) {
+    const ft = document.createElement('div');
+    ft.className = 'tree__col tree__col--wide';
+    ft.innerHTML =
+      '<div class="tree__col-head">Footer &amp; nicht zugeordnete Seiten</div>' +
+      '<ul class="tree__list">' +
+        fnodes.map(function (id) {
+          return '<li><a class="tree__node" data-id="' + id + '"><span class="tree__node-label">' + escapeHtml(PAGES[id].title) + '</span>' + badge(getPageType(id)) + '</a></li>';
+        }).join('') +
+      '</ul>';
+    root.appendChild(ft);
+  }
+
+  root.querySelectorAll('[data-id]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); openPage(a.dataset.id); });
+  });
+}
+
+function renderChildren(parentId) {
+  const kids = childrenOf(parentId);
+  if (!kids.length) return '';
+  return '<ul class="tree__list">' + kids.map(function (id) {
+    const p = PAGES[id];
+    return '<li>' +
+      '<a class="tree__node" data-id="' + id + '">' +
+        '<span class="tree__node-label">' + escapeHtml(p.title) + '</span>' +
+        getCtaDots(id) +
+        badge(getPageType(id)) +
+      '</a>' +
+      renderChildren(id) +
+    '</li>';
+  }).join('') + '</ul>';
+}
+
+/* =============================================================================
+   Page Detail View
+   ============================================================================= */
+function openPage(id) {
+  const page = PAGES[id];
+  if (!page) return;
+
+  document.getElementById('viewSitemap').classList.add('is-hidden');
+  document.getElementById('viewPage').classList.remove('is-hidden');
+  showPageChrome();
+
+  const effectiveType = getPageType(id);
+  document.getElementById('pageTitle').textContent = page.title;
+  document.getElementById('pageUrl').textContent = page.url;
+  document.getElementById('pageBadge').innerHTML = badge(effectiveType);
+  document.getElementById('pageSummary').innerHTML =
+    '<span class="summary__label">Worum geht es auf dieser Seite?</span>' +
+    '<p>' + escapeHtml(page.summary || '') + '</p>' +
+    (page.note ? '<div class="summary__note">' + escapeHtml(page.note) + '</div>' : '');
+
+  // Breadcrumb
+  const trail = [];
+  let cur = id;
+  while (cur) { trail.unshift(cur); cur = PAGES[cur].parent; }
+  const crumbsHtml = (id === 'home' ? '' :
+    '<a data-nav="home">Startseite</a><span class="breadcrumb__sep">›</span>') +
+    trail.map(function (cid, i) {
+      const p = PAGES[cid];
+      if (i === trail.length - 1) return '<span class="breadcrumb__current">' + escapeHtml(p.title) + '</span>';
+      return '<a data-nav="' + cid + '">' + escapeHtml(p.title) + '</a>';
+    }).join('<span class="breadcrumb__sep">›</span>');
+  const bc = document.getElementById('breadcrumb');
+  bc.innerHTML = crumbsHtml;
+  bc.querySelectorAll('[data-nav]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); openPage(a.dataset.nav); });
+  });
+
+  // Blueprint
+  let bp = decorateBlueprint(id, page.blueprint || []);
+  if (page.crossLinks) {
+    const kids = childrenOf(id);
+    if (kids.length && bp.length) {
+      const last = Object.assign({}, bp[bp.length - 1]);
+      last.links = kids;
+      bp[bp.length - 1] = last;
+    }
+  }
+  const bpEl = document.getElementById('blueprintContainer');
+  const ctaStripHtml = renderCtaStrip(id);
+  const ctaContainer = document.getElementById('ctaContainer');
+  if (ctaContainer) ctaContainer.innerHTML = ctaStripHtml;
+  document.getElementById('blueprintHeading').classList.toggle('is-hidden', bp.length === 0);
+  bpEl.innerHTML = bp.map(function (b) {
+    const links = (b.links || []).filter(function (l) { return PAGES[l]; });
+    const isGeo = !!b.geo;
+    return '<div class="bp ' + (isGeo ? 'bp--geo' : 'bp--reco') + '">' +
+      '<div class="bp__head">' +
+        '<h4 class="bp__title">' + escapeHtml(b.title) + '</h4>' +
+        '<span class="badge ' + (isGeo ? 'badge--geo' : 'badge--reco') + '">' + (isGeo ? 'GEO Empfehlung' : 'Empfehlung') + '</span>' +
+      '</div>' +
+      (b.notes ? '<p class="bp__notes">' + escapeHtml(b.notes) + '</p>' : '') +
+      (b.personas ? '<div class="personas">' + PERSONAS.map(function (p) { return '<span class="persona">' + escapeHtml(p) + '</span>'; }).join('') + '</div>' : '') +
+      (links.length ? '<div class="bp__links">' + links.map(function (l) { return '<a class="bp__link" data-nav="' + l + '">' + escapeHtml(PAGES[l].title) + '</a>'; }).join('') + '</div>' : '') +
+    '</div>';
+  }).join('');
+  bpEl.querySelectorAll('.bp__link[data-nav]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); openPage(a.dataset.nav); });
+  });
+
+  renderSideMenu(id);
+  window.scrollTo(0, 0);
+}
+
+/* =============================================================================
+   Side Accordion
+   ============================================================================= */
+function renderSideMenu(currentId) {
+  const acc = document.getElementById('sideAcc');
+  const tops = rootSections();
+  const ancestors = new Set();
+  let c = currentId; while (c) { ancestors.add(c); c = PAGES[c].parent; }
+
+  const itemHtml = function (id) {
+    const p = PAGES[id];
+    const subs = childrenOf(id);
+    const isOpen = ancestors.has(id);
+    if (!subs.length) {
+      return '<li class="acc__item">' +
+        '<a class="acc__leaf ' + (currentId === id ? 'is-current' : '') + '" data-leaf="' + id + '">' + escapeHtml(p.title) + '</a>' +
+      '</li>';
+    }
+    return '<li class="acc__item ' + (isOpen ? 'is-open' : '') + '">' +
+      '<div class="acc__head">' +
+        '<span class="acc__head-label ' + (currentId === id ? 'is-current' : '') + '" data-leaf="' + id + '">' + escapeHtml(p.title) + '</span>' +
+        '<span class="acc__caret" data-toggle="1">›</span>' +
+      '</div>' +
+      '<div class="acc__body">' + subs.map(subItem).join('') + '</div>' +
+    '</li>';
+  };
+
+  const subItem = function (id) {
+    const p = PAGES[id];
+    const subs = childrenOf(id);
+    const isOpen = ancestors.has(id);
+    if (!subs.length) {
+      return '<a class="acc__leaf ' + (currentId === id ? 'is-current' : '') + '" data-leaf="' + id + '">' + escapeHtml(p.title) + '</a>';
+    }
+    return '<div class="acc__item acc__sub ' + (isOpen ? 'is-open' : '') + '">' +
+      '<div class="acc__head">' +
+        '<span class="acc__head-label ' + (currentId === id ? 'is-current' : '') + '" data-leaf="' + id + '">' + escapeHtml(p.title) + '</span>' +
+        '<span class="acc__caret" data-toggle="1">›</span>' +
+      '</div>' +
+      '<div class="acc__body">' +
+        subs.map(function (s) { return '<a class="acc__leaf ' + (currentId === s ? 'is-current' : '') + '" data-leaf="' + s + '">' + escapeHtml(PAGES[s].title) + '</a>'; }).join('') +
+      '</div>' +
+    '</div>';
+  };
+
+  acc.innerHTML =
+    '<li class="acc__item">' +
+      '<a class="acc__leaf ' + (currentId === 'home' ? 'is-current' : '') + '" data-leaf="home">Startseite</a>' +
+    '</li>' +
+    tops.filter(function (t) { return t !== 'home'; }).map(itemHtml).join('');
+
+  acc.querySelectorAll('.acc__caret[data-toggle]').forEach(function (c) {
+    c.addEventListener('click', function (e) {
+      e.stopPropagation();
+      const item = c.closest('.acc__item, .acc__sub');
+      if (item) item.classList.toggle('is-open');
+    });
+  });
+  acc.querySelectorAll('.acc__head-label[data-leaf]').forEach(function (l) {
+    l.addEventListener('click', function () { openPage(l.dataset.leaf); });
+  });
+  acc.querySelectorAll('.acc__leaf').forEach(function (l) {
+    l.addEventListener('click', function () { openPage(l.dataset.leaf); });
+  });
+}
+
+/* =============================================================================
+   Footer + Util + Init
+   ============================================================================= */
+function renderFooter() {
+  const list = document.getElementById('footerList');
+  if (!list) return;
+  list.innerHTML = footerNodes().map(function (id) {
+    return '<li><a data-nav="' + id + '">' + escapeHtml(PAGES[id].title) + '</a></li>';
+  }).join('');
+  list.querySelectorAll('[data-nav]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); openPage(a.dataset.nav); });
+  });
+}
+
+function elementFromHTML(html) {
+  const tpl = document.createElement('template');
+  tpl.innerHTML = html.trim();
+  return tpl.content.firstElementChild;
+}
+
+function showSitemap() {
+  document.getElementById('viewPage').classList.add('is-hidden');
+  document.getElementById('viewSitemap').classList.remove('is-hidden');
+  document.getElementById('topbar').classList.add('is-hidden');
+  document.getElementById('footer').classList.add('is-hidden');
+  window.scrollTo(0, 0);
+}
+function showPageChrome() {
+  document.getElementById('topbar').classList.remove('is-hidden');
+  document.getElementById('footer').classList.remove('is-hidden');
+}
+document.getElementById('btnSitemap').addEventListener('click', showSitemap);
+
+renderFooter();
+renderSitemap();
+(function(){
+  var leg = document.getElementById("ctaLegend");
+  if(!leg) return;
+  leg.innerHTML = Object.entries(CTAS).map(function(e){
+    return '<span style="display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-xs);margin-right:8px;">'
+      +'<span style="width:10px;height:10px;border-radius:50%;background:'+e[1].bg+'"></span>'
+      +'<span style="color:var(--c-text)">'+e[1].label+'</span></span>';
+  }).join("");
+})();
+</script>
+</body>
+</html>

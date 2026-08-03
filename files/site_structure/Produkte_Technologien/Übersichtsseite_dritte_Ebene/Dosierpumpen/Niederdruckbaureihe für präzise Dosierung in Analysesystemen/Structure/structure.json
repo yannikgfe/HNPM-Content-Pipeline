@@ -1,0 +1,22 @@
+[
+  {
+    "element_name": "product_overview_third_level_page",
+    "sections": [
+      {
+        "section_name": "hero_intro",
+        "section_type": "Hero Banner",
+        "generation_guidance": "Create concise technical B2B hero copy for a third-level product overview page. Use a short category eyebrow, a clear product-series heading, and a brief supporting subheadline of 1-2 sentences. Do not include navigation, breadcrumb, button, image, product-grid, form, or footer text.",
+        "structure": {
+          "eyebrow": "short category label above the heading",
+          "heading": "main page heading naming the product series or product family",
+          "subheadline": "brief supporting description explaining the offer and relevant technical value"
+        }
+      },
+      {
+        "section_name": "top_benefit_summary",
+        "section_type": "Benefit Cards",
+        "generation_guidance": "Create 3 compact benefit cards beneath the hero. Each card should contain one short title, maximum 4 words, and 1 concise explanatory sentence. Focus on high-level technical advantages. Ignore icons, images, filters, product cards, buttons, forms, navigation, and footer content."
+      }
+    ]
+  }
+]

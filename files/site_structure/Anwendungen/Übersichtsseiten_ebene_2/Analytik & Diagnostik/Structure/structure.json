@@ -1,0 +1,40 @@
+[
+  {
+    "page_name": "Anwendungen – Übersichtsseite Ebene 2 (Anwendungsbereich)",
+    "sections": [
+      {
+        "section_name": "Hero Banner",
+        "section_type": "Hero Banner",
+        "generation_guidance": "B2B, technical yet approachable German tone for an industrial micropump manufacturer. Eyebrow: short uppercase category label (2–4 words) naming the application area. Heading: 2–4 words, the application-area name. Subheadline: 1–2 concise sentences (approx. 20–35 words) summarizing the fluidics solution and its key value (precision, reproducibility, OEM integration).",
+        "structure": {
+          "eyebrow": "string — short uppercase category / label above the heading",
+          "heading": "string — the main hero heading naming the application area",
+          "subheadline": "string — 1–2 supporting sentences under the heading"
+        }
+      },
+      {
+        "section_name": "Key Benefit Tiles",
+        "section_type": "Benefit Cards",
+        "generation_guidance": "3 cards, each with a checkmark accent. Title: 2–4 words naming a core benefit. Text: 1–2 short sentences (approx. 15–30 words) with concrete, technical supporting detail (e.g. performance ranges, media compatibility, build characteristics). No section heading or intro for this block. Consistent parallel phrasing across the three cards."
+      },
+      {
+        "section_name": "Anwendungen in diesem Bereich (Application Cards)",
+        "section_type": "Benefit Cards",
+        "repeatable": true,
+        "repeat_per": "Kategorie des Anwendungsbereichs",
+        "repeat_note": "Dieser Abschnitt wiederholt sich x-mal nacheinander – einmal pro Kategorie des Anwendungsbereichs. Pro Kategorie werden eine eigene Überschrift (Kategoriename), ein Intro-Satz und ein eigenes Karten-Grid ausgegeben.",
+        "generation_guidance": "Repeatable block: render this section once per category of the application area — it can appear multiple times in a row on the page. For each category: a section heading = the category name (approx. 4–7 words), one intro sentence (approx. 12–20 words) prompting the reader to pick a use case, and 5 cards. Each card: Title = 3–6 words naming a specific application/use case; Text = 1–2 sentences (approx. 15–30 words) describing the fluidics requirement and suitable pump characteristics. Keep titles noun-based and parallel."
+      },
+      {
+        "section_name": "FAQ",
+        "section_type": "FAQ",
+        "generation_guidance": "4–6 questions relevant to selecting a micropump for this application area (medium, flow rate, pressure range, installation space, integration). Questions phrased from the customer's perspective, 1 sentence each. Answers 2–4 sentences, factual and advisory, pointing toward requirements, pump properties and matching technologies."
+      },
+      {
+        "section_name": "Weitere Anwendungsbeispiele (Further Examples Cards)",
+        "section_type": "Benefit Cards",
+        "generation_guidance": "Card grid introduced by a section heading (approx. 3–5 words) and a 1–2 sentence intro (approx. 20–35 words) framing further example applications. 3 cards. Each card: Title = 1–3 words (industry or example name); Text = 1–2 sentences (approx. 15–30 words) describing the example application and the relevant fluidics/dosing task."
+      }
+    ]
+  }
+]

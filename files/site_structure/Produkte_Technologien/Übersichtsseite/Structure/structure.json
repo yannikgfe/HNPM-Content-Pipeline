@@ -1,0 +1,45 @@
+[
+  {
+    "element_name": "Produktuebersicht Ebene 01",
+    "sections": [
+      {
+        "section_name": "Hero introduction",
+        "section_type": "Hero Banner",
+        "generation_guidance": "Create concise B2B website copy for a product overview page. Use a technical, precise, trustworthy tone. The eyebrow should be a short category label, the heading should be one clear line, and the subheadline should be one compact sentence explaining the product range and main use cases.",
+        "structure": {
+          "eyebrow": "Generate a short category label above the hero heading.",
+          "heading": "Generate the main hero heading for the product overview.",
+          "subheadline": "Generate a brief supporting line under the hero heading."
+        }
+      },
+      {
+        "section_name": "Key advantages",
+        "section_type": "Cards",
+        "generation_guidance": "Generate 3 cards. Each card should contain a short title and 1-2 compact sentences of explanatory text. Focus on high-level product strengths, not detailed specifications. Do not include button text or image descriptions."
+      },
+      {
+        "section_name": "Product solution overview",
+        "section_type": "Cards",
+        "generation_guidance": "Generate 3 product category cards. Each card should contain a clear category title and 2-3 short sentences describing the category and its intended use. Do not include image instructions, navigation labels, or button text."
+      },
+      {
+        "section_name": "Technical foundations introduction",
+        "section_type": "Text Section",
+        "generation_guidance": "Generate an explanatory technical section with a concise heading and one informative paragraph of approximately 80-120 words. The tone should remain expert, factual, and accessible for technical buyers.",
+        "structure": {
+          "heading": "Generate the section heading for the technical explanation.",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Technical detail cards",
+        "section_type": "Cards",
+        "generation_guidance": "Generate 2 informational cards that expand on the technical foundations section. Each card should contain a specific title and 2-3 concise sentences. Do not include button text or image descriptions."
+      }
+    ]
+  }
+]

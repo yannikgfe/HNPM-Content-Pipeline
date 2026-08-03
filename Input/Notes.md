@@ -1,0 +1,1 @@
+Der Text muss aus der Sicht des Anwenders/Users geschrieben sein, der auf die Seite kommt und ihm erklären warum HNPM der beste OEM Partner ist. 

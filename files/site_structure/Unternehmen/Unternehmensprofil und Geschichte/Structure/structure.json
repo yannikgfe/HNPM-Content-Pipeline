@@ -1,0 +1,96 @@
+[
+  {
+    "page_name": "Unternehmensprofil und Geschichte",
+    "sections": [
+      {
+        "section_name": "Hero",
+        "section_type": "Hero Banner",
+        "generation_guidance": "Trust- and positioning-oriented B2B hero copy for a company profile ('Ueber uns') detail page in a hightech/industry context. Lead with one clear core statement of who the company is and what makes it unique, in a single sentence. Use a concise eyebrow (category label such as 'Unternehmen' or 'Ueber uns'), a confident main heading that states the core positioning, and one subheadline naming the technological specialization and the full value-creation depth. Show competence through facts, not superlatives; avoid words like 'innovativ', 'weltweit fuehrend' or 'revolutionaer' without proof. Reference example (HNPM): hightech manufacturer of micro annular gear pump technology, from first concept to validated series.",
+        "structure": {
+          "eyebrow": "short category label for the company profile page",
+          "heading": "one-sentence core statement of who the company is and what makes it unique",
+          "subheadline": "brief supporting line naming the technological specialization and value proposition"
+        }
+      },
+      {
+        "section_name": "Who We Are And What We Do",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 70-110 words. Use one section heading and one concise paragraph on the core business and technological specialization. Name the full value-creation depth (development, design, assembly, quality assurance, service) to show control over the company's own quality. Keep the focus on customer benefit, not only technology. Factual, trustworthy, professional tone; no bullet points here.",
+        "structure": {
+          "heading": "section heading introducing who the company is and what it does",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Facts And Figures",
+        "section_type": "Cards",
+        "generation_guidance": "4 compact fact cards acting as an immediate trust anchor. No section text intro needed beyond a short heading. Each card presents one concrete key figure as the title and a brief one-line explanation as the text: year founded / years in the market (e.g. 'seit 1998'), number of employees (e.g. 'ca. 90 Mitarbeitende'), location(s) (e.g. 'Schwerin, DE + Tochter USA'), international reach (e.g. '16 Vertriebspartner weltweit'). Use concrete, verifiable numbers instead of adjectives. No buttons, images, or links.",
+        "structure": {
+          "heading": "section heading for the key facts and figures block"
+        }
+      },
+      {
+        "section_name": "Company History",
+        "section_type": "Cards",
+        "generation_guidance": "4-5 chronological milestone cards that read as a timeline and convey continuity, growth and stability. Add a short section heading and 1 introductory sentence framing the company's development. Each card uses a year or period as the title and 1 short sentence describing the milestone (e.g. founding 1998 in Parchim with 5 employees, move to Schwerin 2013, awards, new management 2025). Keep entries factual; the section should communicate 'we have existed for a long time and keep evolving'. No buttons or images.",
+        "structure": {
+          "heading": "section heading introducing the company history",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Awards And Recognition",
+        "section_type": "Cards",
+        "generation_guidance": "3-4 award cards serving as external validation. Add a short section heading and 1 introductory sentence. Each card names one award or recognition as the title and 1 short sentence with the awarding body, year or reason (reference examples: Ludwig-Boelkow-Technologiepreis, Landesdesignpreis, '365 Orte im Land der Ideen', 'Unternehmer des Jahres'). Present awards as concrete proof of competence, not as self-praise. No buttons or images.",
+        "structure": {
+          "heading": "section heading for awards and external recognition",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Leadership And Team",
+        "section_type": "Cards",
+        "generation_guidance": "2-3 cards that make the people behind the technology tangible. Add a short section heading and 1 introductory sentence stating that engineers and scientists stand behind the technology, making competence human. Each card presents a leadership person or a team function as the title (name and role, e.g. 'Dr. Matthias Jahncke, Geschaeftsfuehrer seit August 2025') plus 1 short sentence on the competence profile or responsibility. Text only; no photos or images.",
+        "structure": {
+          "heading": "section heading for leadership and team",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "Locations",
+        "section_type": "Text Section",
+        "generation_guidance": "Approx. 45-70 words. One section heading and one concise paragraph describing the company's location(s) and international presence (e.g. headquarters in Schwerin, Germany, plus a subsidiary in the USA). Convey proximity and international reach in words; do not reference a map or images. Keep it factual and clear.",
+        "structure": {
+          "heading": "section heading for the company locations",
+          "body": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      },
+      {
+        "section_name": "FAQ",
+        "section_type": "FAQ",
+        "generation_guidance": "5-6 questions with the answer stated directly in the first sentence (answer-first, for AEO/GEO). Use fully question-formulated headings. Cover the most common trust and positioning questions about the company: how long the company has existed and how stable it is, where it is located and where it manufactures, what the core competence and value-creation depth is, which certifications and awards prove its quality, who leads the company, and how the company acts on responsibility and sustainability. Answers 2-3 concise, factual and verifiable sentences each.",
+        "structure": {}
+      }
+    ]
+  }
+]
